@@ -2,15 +2,13 @@
 ## Binary search {#sorting-1:binary-search}
 
 No library keeps books in random order, because Linear search is too slow.
-Instead, books are sorted in the shelves, for example alphabetically by author name and title.
+Instead, books are sorted in the shelves, for example alphabetically by author name.
 Most people can intuitively use this order to search a bookshelf
 by looking at only a small fraction of the books.
 When browsing the books we implicitly make deductions like
 "if there are no books between Orwell and Owen, there must be no books by Osborne",
 and "this book is by Plato, so all books by Homer must be earlier in the shelf".
-The formalised algorithm that uses these deductions is called [Binary search]{.term}.
-<!-- It is a very common choice for a first algorithm to teach students, so you may have seen it before. -->
-For the example of a book shelf sorted alphabetically from left to right, Binary search can be described as such:
+The procedure can be described as such:
 
 - Compare the middle book in the shelf to the one we are looking for.
     - if the middle book is the one we are looking for, our search is done!
@@ -22,14 +20,14 @@ We will end in one of two cases:
 Either we find the book we are looking for, or we end up searching an empty part of the bookshelf.
 In the latter case the book cannot be in the shelf.
 
-To make the description of this algorithm more precise, we introduce the concept of a *search interval*.
+The algorithm is called [Binary search]{.term},
+to be able to describe formally we introduce the concept of a *search interval*.
 Initially our search interval is the entire bookshelf,
 and with each comparison we reduce the search interval to just the left or right side of the middle element.
 This means that in each iteration we reduce the size of the problem by half:
 if we want to search among 100 books, it is reduced to 50 after one comparison,
 and to 25 after just one more comparison, and then to 12 and to 6, and so on.
-Ultimately, we either find the book we are looking for, or we search among no books at all.
-And in both cases we have the answer we were looking for.
+Ultimately, we either find the book we are looking for, or we end up with an empty interval.
 This process of reducing a problem to a smaller instance of the same problem is a key concept in algorithm design,
 which we will see over and over again throughout this book.
 
@@ -44,7 +42,7 @@ Assume that we want to search for the value 36 in a sorted array of length 15.
 Initially the interval spans the whole array, so $\textit{start}=0$ and $\textit{end}=14$.
 First we look up the middle element in cell $(0+14)/2=7$, which is revealed to have value 64 --
 the rest of the array is still unknown to us, so we show these cells using question marks:
-`\vspace{1ex}`{=latex}
+`\vspace{1mm}`{=latex}
 
 `\noindent`{=latex}
 ![](images/2.3-steps-of-binary-search-1.svg)
@@ -53,7 +51,7 @@ the rest of the array is still unknown to us, so we show these cells using quest
 `\noindent`{=latex}
 Since $36<64$ we take the left half of the interval, so we change the interval *end* to $\textit{mid}-1 = 6$.
 The new middle position is $(0+6)/2=3$, and its value is 22:
-`\vspace{1ex}`{=latex}
+`\vspace{1mm}`{=latex}
 
 `\noindent`{=latex}
 ![](images/2.3-steps-of-binary-search-2.svg)
@@ -63,7 +61,7 @@ The new middle position is $(0+6)/2=3$, and its value is 22:
 This time $36>22$ so we take the right half:
 the interval *start* becomes $\textit{mid}+1 = 4$, and the new middle is $(4+6)/2=5$.
 This time the middle cell contains 36 which is exactly what we search for, and we can stop:
-`\vspace{1ex}`{=latex}
+`\vspace{1mm}`{=latex}
 
 `\noindent`{=latex}
 ![](images/2.3-steps-of-binary-search-3.svg)

@@ -53,5 +53,4 @@ remembering which array cell contains the smallest value so far:
             if arr[i] < arr[minIndex]:      // If we found a smaller element:
                 minIndex = i                    // remember its position
         return minIndex                 // Return the index of the smallest element
-
 :::
