@@ -50,7 +50,7 @@ clean:
 	@rm -rf $(TEMP) $(BUILD) $(GENERATED) $(GEN_IMAGES)
 
 $(IMGDIR)/%.svg: $(IMGDIR)/%.py
-	python $<
+	$(PYTHON) $<
 
 render: $(GEN_IMAGES)
 
