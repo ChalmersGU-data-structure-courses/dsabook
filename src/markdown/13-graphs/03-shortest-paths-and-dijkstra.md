@@ -148,38 +148,55 @@ To do this we need to have a priority queue where we can update the priorities o
 We briefly discussed *updateable priority queues* in @sec:heaps:change-priority,
 and leave as an exercise for the reader to implement Dijkstra's algorithm using this idea.
 
-<!--
-#### A* algorithm (optional)
+### The A* algorithm
 
-Dijkstra's algorithm is blind -- it has no idea whatsoever in which direction it should search. The only controlling mechanism is the priority queue, and it is ordered by the total cost of the path from the start -- that is, the path you have already walked.
+Dijkstra's algorithm is blind -- it has no idea whatsoever in which direction it should search.
+The only controlling mechanism is the priority queue,
+and it is ordered by the total cost of the path from the start -- that is, the path you have already walked.
 
-This is the very best we can do if we don't have any way of guessing where the goal is, but often we do have some kind of guess. In shortest-path searching, a *heuristics* is an estimation (a guess) of how far away the goal is. Note that the heuristics does not suggest which edge to try next, or if the goal is to the left or right or above or below. The only thing it gives is a guessed cost from a vertex to the goal.
-
+This is the very best we can do if we don't have any way of guessing where the goal is,
+but often we do have some kind of guess.
+In shortest-path search, a *heuristics* is an estimation (a guess) of how far away the goal is.
+Note that the heuristics does not suggest which edge to try next,
+or if the goal is to the left or right or above or below.
+The only thing it gives is a guessed cost from a vertex to the goal.
 Let's introduce the following functions:
 
 - $g(v)$ = the cost of the shortest path from the start to vertex $v$
 - $h(v)$ = the estimated cost of the shortest path from $v$ to the goal
-- $f(v) = g(v) + h(v)$ = the estimated shortest cost from start to goal via $v$
+- $f(v) = g(v) + h(v)$ = the estimated shortest cost from start via $v$ to goal
 
-Dijkstra's algorithm doesn't know anything about the heuristics, so its priority queue is ordered by the function $g$ only. If we know some heuristics $h$, we can order the priority queue by $f$ instead -- meaning that we always visit the vertex that we currently believe will lead to the shortest total cost. This is the A* algorithm.
+Dijkstra's algorithm doesn't know anything about the heuristics,
+so its priority queue is ordered by the function $g$ only.
+If we know some heuristics $h$, we can order the priority queue by $f$ instead
+-- meaning that we always visit the vertex that we currently believe will lead to the shortest total cost.
+This is the A* algorithm.
 
-If the heuristics h is *admissible* and *consistent*, then it's possible to prove that A* is the optimal shortest-path algorithm -- that is, no other algorithm can visit fewer vertices that A* does, and still be guaranteed to return the shortest path.
+If the heuristics h is *admissible* and *consistent*,
+then it is possible to prove that A* is the optimal shortest-path algorithm
+-- that is, no other algorithm can visit fewer vertices that A* does,
+and still be guaranteed to return the shortest path.
 
 - $h$ is *admissible* if $h(v) \leq h^{*}(v)$, where $h^{*}(v)$ is the shortest cost to the goal
 - $h$ is *consistent* if $h(v) \leq c(v, w) + h(w)$, whenever there's an edge between $v$ and $w$, and $c(v, w)$ is its cost
 
-One common example of an admissible and consistent heuristics is the *straight-line distance* ("fågelvägen" in Swedish) between two cities, if the graph is the road network. It is admissible and consistent because the straight-line distance is never longer than any path between two cities.
+One common example of an admissible and consistent heuristics is
+the *straight-line distance* ("fågelvägen" in Swedish) between two cities, if the graph is a road network.
+It is admissible and consistent because the straight-line distance is never longer than any path between two cities.
+Another example of an admissible and consistent heuristics is $h(v) = 0$.
+In this case A* collapses to Dijkstra's algorithm -- so we could view Dijkstra's as a special case of A*.
 
-Another example of an admissible and consistent heuristics is $h(v) = 0$. In this case A* collapses to Dijkstra's algorithm -- so we could view Dijkstra's as a special case of A*.
+Note that if the heuristics is *not* admissible, then A* will still find a path, but this path is not guaranteed to be the shortest.
+However, it will usually find that path quicker, so increasing the heuristics (for example by multiplying with some constant)
+can sometimes be good if we have a very large graph and want to find *some* path but not necessarily the shortest.
 
-Note that if the heuristics is *not* admissible, then A* will still find a path, but this path is not guaranteed to be the shortest. However, it will usually find that path quicker, so increasing the heuristics (for example by multiplying with some constant) can sometimes be good if we have a very large graph and want to find *some* path but not necessarily the shortest.
+#### Greedy search
 
-#### Greedy search (optional)
-
-Another way to order the priority queue is to not care at all about $g(v)$, the cost from *start* to $v$ -- instead we let only the heuristics $h(v)$ affect the search. This is called *greedy* search. The resulting path is often very far from optimal -- but on the other hand it usually finds some result much quicker than A* or Dijkstra does.
-
--->
-
+Another way to order the priority queue is to not care at all about $g(v)$, the cost from *start* to $v$
+-- instead we let only the heuristics $h(v)$ affect the search.
+This is called *greedy* search.
+The resulting path is often very far from optimal
+-- but on the other hand it usually finds some result much quicker than A* or Dijkstra does.
 
 <!--
 ::: dsvis
