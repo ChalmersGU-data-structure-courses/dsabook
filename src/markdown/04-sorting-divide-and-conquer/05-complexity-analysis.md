@@ -5,6 +5,7 @@
 - Prio 1: two subsections from mergesort and from quicksort are merged - need to check consistency
 - Prio 1: we need an introduction text before 4.4.1
 - Prio 1: can we make the text shorter without losing the argumentation?
+- Prio 1: we changed to the more common nested-while-loop version of partition - then we need to update the complexity analysis a little
 :::
 
 ### Mergesort complexity {#sorting-2:mergesort-complexity}

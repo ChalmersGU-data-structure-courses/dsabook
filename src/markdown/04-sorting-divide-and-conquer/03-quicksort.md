@@ -51,6 +51,11 @@ the whole array segment ends up sorted. A few observations:
   The sizes of the two parts depend entirely on how we select the pivot element.
   The only situation where the parts are equally large is if the pivot is the median element.
 
+In the next section, we look an algorithm for
+partitioning, and a few ways of selecting a good pivot.
+However, we can already formulate an implementation of Quicksort that abstracts
+these details away, see [](#alg:quicksort).
+
 ::: {.algorithm #alg:quicksort}
 #### Algorithm: Quicksort
 
@@ -58,28 +63,25 @@ To sort a segment of an array using Quicksort:
 
 1. If the segment has zero or one elements, it is already sorted.
 2. Select a pivot element.
-3. Partition the segment in-place so all elements smaller than the pivot are before the pivot, and all larger elements after.
+3. Partition the segment in-place so that all elements smaller than the pivot are before the pivot, and all larger elements after.
 4. Recursively sort the small and large elements separately.
 
-Pseudocode with the methods for deciding a pivot and partitioning excluded.
-Note how the final position of the pivot (`p`) is not in either recursive call:
+Here is pseudocode of the algorithm, where the methods for deciding a pivot and partitioning the segment
+are described in more detail in the next sections:
 
-    // Sort the array segment start...end
-    quickSort(arr, start, end):
-        if start >= end:                       // Base case: Interval length is ≤ 1.
+```pseudo
+    function quickSort(arr, start, end):
+        if start >= end:                    // Base case: Interval length is ≤ 1.
             return
-        p0 = findPivot(arr, start, end)        // Pick an initial pivot index.
-        p = partition(arr, start, end, p0)     // Partition, and update the pivot index.
-        quickSort(arr, start, p-1)             // Quicksort the lower partition.
-        quickSort(arr, p+1, end)               // Quicksort the upper partition.
+        p0 = findPivot(arr, start, end)     // Pick an initial pivot index.
+        p = partition(arr, start, end, p0)  // Partition, and update the pivot index.
+        quickSort(arr, start, p-1)          // Quicksort the lower partition.
+        quickSort(arr, p+1, end)            // Quicksort the upper partition.
+```
 
-The requirement on the functions `findPivot` and `partition` is that after performing
-both, the index `p` contains an element (the pivot) such that all elements before `p` are less
-than or equal to `arr[p]`, and all elements after `p` are greater or equal.
+Notice that after partitioning, the pivot element is in its final position, `arr`[$p$] --
+so the pivot position $p$ is not included in the recursive calls.
+In addition, after partitioning, all elements before $p$ are less than or equal to the pivot,
+and all elements after $p$ are greater or equal.
 If this condition is satisfied in every call, the function will correctly sort the array segment.
 :::
-
-In the next section, we look an algorithm for
-partitioning, and a few ways of selecting a good pivot.
-However, we can already formulate an implementation of Quicksort that abstracts
-these details away ([](#alg:quicksort)).

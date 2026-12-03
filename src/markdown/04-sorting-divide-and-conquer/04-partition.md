@@ -3,12 +3,10 @@
 
 ::: TODO
 - Prio 1: update figures to reflect variable names (lower, upper)
-- Prio 1: merge subsection (Implementing) with the running text here - no subsubsection heading
-- Prio 1: change back to the more common nested-while-loop version of partition - then we need to update the complexity analysis a little
 :::
 
 The usual way to partition an array for Quicksort is to create two pointers that
-start at the interval ends and then move towards each other.
+start at both ends of the interval and then move towards each other.
 Whenever they encounter two elements that are in the wrong partition, they swap places.
 Or in other words: when the *lower* element is larger than the pivot,
 and the *upper* element is smaller than the pivot, the two elements swap places.
@@ -30,41 +28,38 @@ This is the final position of the pivot, so we can swap it into place.
 ::: {.algorithm #alg:partition}
 #### Algorithm: Quicksort partition
 
-To partition an array segment ([start, end]) around a pivot with initial position $p$:
+To partition an array segment [*start*, *end*] around a pivot in initial position $p$:
 
-1.  Swap the $p$ and start, placing the pivot in the first element (just to keep it out of the way).
-    Initialise the lower and upper pointers to $start+1$ and $end$ respectively.
+1.  Swap $p$ and *start*, to keep the pivot out of the way.
+2.  Initialise the *lower* and *upper* pointers to *start*+1 and *end* respectively.
+3.  Repeat until the pointers have passed each other:
+    Move *lower* and *upper* towards each other;
+    whenever the lower element is larger than the pivot, and the upper is smaller, swap them.
+4.  Swap *upper* with *start* (which is where we put the pivot in step 1).
+5.  Finally, Quicksort needs to know the final position of the pivot
+    to be able to sort the two partitions recursively, so return the *upper* pointer.
 
-2.  Repeat the following until the pointers have passed each other:
+Here is pseudocode for the algorithm.
+Notice that we do not use a while loop,
+because we test if the pointers have passed each other *before* swapping them.
 
-    (a) Increase the lower pointer if its element is smaller than the pivot.
-    (b) Decrease the upper pointer if its element is larger than the pivot.
-    (c) Otherwise, swap the lower and upper elements, and move the pointers towards each other.
-
-3.  Swap the upper element with the pivot (which is now the first element in the interval).
-
-4.  Finally, Quicksort needs to know the final position of the pivot
-    to be able to sort the two partitions recursively, so we return the upper pointer.
-
-Pseudocode:
-
-    partition(arr, start, end, p) -> Int:
-        swap(arr, start, p)          // Swap the pivot with the first element in the interval.
-        pivot = arr[start]           // Remember the pivot value, and
-        low = start + 1; high = end  // initialise the lower and upper pointers.
+```pseudo
+    function partition(arr, start, end, p) -> Int:
+        swap(arr, start, p)
+        pivot = arr[start]
+        lower = start+1; upper = end
         repeat:
-            while low <= high and arr[low] < pivot:
-                low += 1             // Increase lower as long as it's smaller than the pivot.
-            while low <= high and arr[high] > pivot:
-                high -= 1            // Increase upper as long as it's larger than the pivot.
-            if low > high:
-                break                // End the loop when the pointers have passed each other.
-            swap(arr, low, high)     // Otherwise, swap the elements, and
-            low += 1                 // move both pointers towards each other.
-            high -= 1
-        swap(arr, start, high)       // Finally, swap the pivot into place, and
-        return high                  // return the new position of the pivot.
-
+            while lower <= upper and arr[lower] < pivot:
+                lower += 1
+            while lower <= upper and arr[upper] > pivot:
+                upper -= 1
+            if lower > upper:
+                break
+            swap(arr, lower, upper)
+            lower += 1; upper -= 1
+        swap(arr, start, upper)
+        return upper
+```
 :::
 
 
@@ -155,19 +150,19 @@ Quicksort.
 
 In @sec:analysis-1:invariants we introduced invariants as a way of making algorithms precise and easier to reason about.
 This is very useful when implementing partitioning,
-because it can be difficult to understand the relation between the pointers *start*, *low*, *high*, and *end*.
+because it can be difficult to understand the relation between the pointers *start*, *lower*, *upper*, and *end*.
 
 ::: {.invariant #inv:partition}
 #### Invariant: Quicksort partition
 
 After each iteration of the `while`-loop, the following invariants always hold:
 
-- everything in the interval *start+1...low-1* is smaller or equal to the pivot
-- everything in the interval *high+1...end* is larger or equal to the pivot
+- everything in the interval *start*+1...*lower*–1 is smaller or equal to the pivot
+- everything in the interval *upper*+1...*end* is larger or equal to the pivot
 :::
 
 
-### Selecting a pivot
+## Selecting a pivot {#sorting-2:pivot-selection}
 
 Perhaps the most important choice in implementing Quicksort is how to choose the pivot.
 Choosing a bad pivot can result in all elements of the array ending up in the same partition,

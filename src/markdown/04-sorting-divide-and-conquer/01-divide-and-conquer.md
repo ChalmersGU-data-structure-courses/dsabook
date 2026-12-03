@@ -1,99 +1,93 @@
 
-## Divide-and-conquer algorithms {#sorting-2:divide-and-conquer}
+## Recursion and divide-and-conquer {#sorting-2:divide-and-conquer}
 
 ::: TODO
-- Prio 1: make a new Algorithm box for the "divide-and-conquer" strategy
-- Prio 1: rewrite the text up until the Fibonnacci example - it's OpenDSA
-- Prio 1: is Fibonnacci the best example of a recursive function?
-- Prio 2: do we want an example for recursive binary search?
+- Done?
 :::
 
-<!-- OPENDSA: START -->
-Recursion makes it possible to solve complex problems using programs
-that are concise, easily understood, and algorithmically efficient.
-Recursion is the process of solving a large problem by reducing it to
-one or more sub-problems which are identical in structure to the
-original problem and somewhat simpler to solve.
-Once the original subdivision has been made, the sub-problems
-divided into new ones which are even less complex.
-Eventually, the sub-problems become so simple that they can be then
-solved without further subdivision.
-Ultimately, the complete solution is obtained by reassembling the
-solved components.
+Recursion is a problem-solving method where we reduce a large problem into one or more smaller sub-problems,
+where each of the sub-problems are of a similar kind as the original problem.
+This means that we can use the same approach again, to reduce each of the sub-problems into even smaller sub-sub-problems,
+and so on until the sub-sub-sub-problems become trivial to solve.
 
-For a recursive approach to be successful, the recursive "call to itself"
-must be on a smaller problem than the one originally attempted.
-In general, a recursive algorithm must have two parts:
+An algorithm is recursive if it calls itself repeatedly.
+The main risk with implementing a recursive algorithm is that it fails to terminate.
+To be certain that it never gets stuck in infinite recursion, it must have two parts:
 
-1. The [base case]{.term}, which handles a simple input that can be
-   solved without resorting to a recursive call, and
+- The [base case]{.term} handles simple input that can be solved without resorting to a recursive call.
 
-2. The recursive part which contains one or more recursive calls to the algorithm.
-   In every recursive call, the parameters must be in some sense "closer"
-   to the base case than those of the original call.
+- The recursive part contains one or more recursive calls,
+and the input to each of these calls must be "smaller"
+(or "closer" to the base case) than the input of the original call.
 
-Recursion can be difficult to grasp because it requires you to think about problems in a new way.
-When first learning recursion, it is common for people to think a lot about the recursive process.
-But when writing recursive functions, it is best to stop thinking about how recursion actually works "behind the hood".
-You should adopt the attitude that the sub-problems will take care of themselves,
-that when you call the function recursively it will return the right answer.
-You just worry about the base cases and how to recombine the sub-problems.
+Recursion is very similar to *mathematical induction*,
+and proving that a recursive algorithm is correct is usually done using induction.
+Recursion can be difficult to grasp because it requires a different way of thinking about problems.
+One way to think about it is as "delegation":
+if you want to solve a problem that is too big for you to handle,
+you can divide it into smaller problems, and then delegate each of these problems to a friend --
+you don't have to know how the friend solves their problem, as long as they return a solution back to you.
+The main difference with this analogy, is that a recursive algorithm delegates the sub-problem *to itself* and not to some friend.
 
-A recursive algorithm does not always yield the most efficient
-computer program for solving the problem, because recursion involves function calls
-which are typically more expensive than other alternatives such as a while loop.
-However, the recursive approach usually provides an algorithm that is reasonably efficient.
-If necessary, the clear, recursive solution can later be modified to yield a faster implementation.
-<!-- OPENDSA: END -->
+::: {.example #ex:recursive-binsearch}
+#### Example: Recursive binary search
 
-::: {.example #ex:fibonacci-sequence}
-#### Example: The Fibonacci sequence
+Binary search finds an element in a sorted array by repeatedly reducing the search interval by half.
+In @sec:sorting-1:binary-search we implemented an *iterative* version,
+using a simple `while`-loop that continues as long as the interval is nonempty.
+However, it can also be implemented using recursion.
+Just as in the iterative version we need to store the search interval using a *start* and an *end* index.
+But instead of using a loop, the function calls itself recursively with a smaller and smaller interval.
+There will be two base cases, where we do not continue recursing:
 
-Here is an example of a function that is naturally written using recursion.
-<!-- OPENDSA: START -->
-The Fibonacci sequence is the series of numbers: $1, 1, 2, 3, 5, 8, 13, 21, 34, \ldots$
-Any number in the sequence is found by adding up the two numbers before it,
-<!-- OPENDSA: END -->
-and the first two numbers in the sequence are both $1$.
-Mathematically, the $n$th Fibonacci number is calculated recursively like this,
-where the first row is the *recursive case*, and the second row defines the two *base cases*:
+- if the interval is empty (*start* > *end*)
+- if the middle element is what we search for
 
-\begin{align*}
-\text{Fib}(n)  &=  \text{Fib}(n-1) + \text{Fib}(n-2)  \\
-\text{Fib}(0)  &=  \text{Fib}(1)  =  1
-\end{align*}
+If the search key is smaller or larger than the middle element, we call ourselves with an updated interval.
+Here is pseudocode for recursive binary search
+Note that we have to give the interval as arguments to the function,
+and our first call must be `binarySearch(arr,key,0,arr.size-1)`.
 
+```pseudo
+    function binarySearch(arr, key, start, end):
+        if start > end: return null     // Base case: the key is not in the array
+        mid = (start + end) / 2
+        if key = arr[mid]: return mid   // Base case: we found the key
+        if key < arr[mid]: return binarySearch(arr, key, start, mid-1)
+        if key > arr[mid]: return binarySearch(arr, key, mid+1, end)
+```
 :::
 
 
-#### Divide-and-conquer
+### Divide-and-conquer algorithms
 
-<!-- OPENDSA: START -->
-Solving a problem recursively means to solve one or more smaller versions of the problem,
-and using those solutions of the smaller problems to solve the original problem.
-<!-- OPENDSA: END -->
-Sometimes it is possible to divide a problem into *more than one* smaller sub-problems,
+Sometimes it is possible to divide a problem into *more than one* sub-problems which we solve recursively,
 and this is the basis for *divide-and-conquer* algorithms.
-
 For divide-and-conquer to be an improvement of a "traditional" iterative solution,
-it is important that you in each step divide the problem into *more than one* sub-problems,
+it is important that you in each step divide the problem into more than one sub-problems,
 but also that each sub-problem should be approximately the same size.
 Divide-and-conquer algorithms are usually very difficult to make iterative,
 so they are the perfect use case for recursion.
 An example of a recursive algorithm that is *not* divide-and-conquer, is recursive binary search:
 it divides the problem into *one* smaller problem, not two.
 
-The general structure of a divide-and-conquer algorithm is like this.
-To solve a problem $p$:
+The general idea of divide-and-conquer ([](#alg:divide-and-concquer)) is easy to formulate:
+To solve a problem $p$, you first divide $p$ into several sub-problems of similar size,
+then solve each sub-problem, and finally combine their solutions into the solution of $p$.
+Note that the final step, to combine the solutions, is as important as dividing the problem.
 
-1. Divide p into several smaller problems $p_1$, ..., $p_k$, of similar size,
+There are many standard examples of divide-and-conquer algorithms:
+multiplication of large numbers, matrix multiplication,
+geometrical algorithms, syntactic parsing, calculating Fourier transforms, and of course, sorting.
+
+::: {.algorithm #alg:divide-and-concquer}
+#### Divide and conquer
+To solve a problem $p$ using divide-and-conquer:
+
+1. Divide $p$ into several smaller problems $p_1$, ..., $p_k$, of similar size,
 2. then solve each of $p_1$, ..., $p_k$ into their solutions $s_1$, ..., $s_k$,
 3. finally combine the solutions $s_1$, ..., $s_k$ into the solution of $p$.
-
-Note that the final step, to combine the solutions, is as important as dividing the problem.
-There are many standard examples of divide-and-conquer algorithms:
-multiplication of large numbers, matrix multiplication and other matrix algorithms,
-geometrical algorithms, syntactic parsing, calculating Fourier transforms, and of course, sorting.
+:::
 
 #### Divide-and-conquer sorting
 
@@ -105,7 +99,5 @@ so that the problem sizes are (approximately) halved in each iteration.
 Most divide-and-conquer algorithms spend most of their time in one of the two main steps.
 Either they do the heavy work in the divide step (making combining trivial),
 or most work is in the combine step (making dividing easy).
-Mergesort is of the latter kind.
-
-So, is there any other divide-and-conquer sort that is divide-heavy instead?
-Yes, it is called Quicksort and is the topic for @sec:sorting-2:quicksort.
+Mergesort is of the latter kind, where the main bulk of work goes into *merging* two sorted arrays.
+Quicksort, on the other hand, is divide-heavy and uses most of its time into *partitioning* the array.
