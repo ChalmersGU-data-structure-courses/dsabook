@@ -8,15 +8,17 @@
 - Prio 1: we changed to the more common nested-while-loop version of partition - then we need to update the complexity analysis a little
 :::
 
+Recall from @sec:sorting-1:performance-analysis that Selection and Insertion sort are quadratic, $O(n^2)$,
+because they use two nested for loops, each of them linear.
+But how efficient are Mergesort and Quicksort -- are they substantially faster than the other algorithms?
+
 ### Mergesort complexity {#sorting-2:mergesort-complexity}
 
-How efficient is Mergesort?
-Recall that Selection and Insertion sort are quadratic, $O(n^2)$,
-because they use two nested for loops, each of them linear.
-
-The analysis is actually not trivial because Mergesort is a recursive algorithm,
+It is not trivial to analyse the complexity of Mergesort, because it is a recursive algorithm,
 and reasoning about recursion is difficult in general.
 However, we can visualise how Mergesort works in a way that will make the complexity clearer.
+The basic idea is shown in @fig:mergesort-split-merge,
+where we can see that there are $O(log(n))$ "merging levels", and each level has the same size, $n$.
 
 #### If the size is a power of two
 
@@ -28,9 +30,9 @@ until in the end we have $2^k$ arrays with only one element.
 
 Now, when we have reached the base case, we can start merging the smaller arrays.
 First each pair of the $2^k$ singleton arrays are merged into two-element arrays.
-Then each pair of these $2^{k-1}$ two-element arrays are merged into 4-element arrays.
-Then each pair of these $2^{k-2}$ 4-element arrays are merged, and so on.
-In the end we will merge two arrays of size $2^{k-1}$ into the final sorted array.
+Then each pair of these $2^{k-1}$ two-element arrays are merged into 4-element arrays, and so on.
+<!-- Then each pair of these $2^{k-2}$ 4-element arrays are merged, and so on. -->
+In the end we merge two arrays of size $2^{k-1}$ into the final sorted array.
 
 Note that each of these levels contain exactly $n = 2^k$ elements -- the size of each level is the same!
 So how does this relate to complexity?
@@ -41,15 +43,15 @@ So how does this relate to complexity?
     so when both pointers have reached the end, we have executed $m+m$ iterations.
     So merging is linear, $O(m)$.
 -   In each level $r$ we merge $2^r$ arrays, each of size $2^{k-r}$.
-    So the total complexity of merging one level is $O(2^r \cdot 2^{k-r})$.
-    And since $2^r \cdot 2^{k-r} = 2^k$, we get $O(2^k)$.
+    So the total complexity of merging one level is $O(2^r \cdot 2^{k-r})$,
+    which can be simplified to $O(2^k)$.
 -   We have in total $k$ levels, so in the end we get the final complexity $O(k \cdot 2^k)$.
 
 But wait, does this mean that Mergesort is exponential?
 No, definitely not!
-Recall that $k$ is not the size of the original array -- the size $n$ is $2^k$,
-and therefore $O(k) = O(\log_2(n)) = O(\log(n))$.
-So we get the following final complexity in the size of the array: $O(n\log(n))$
+Recall that $k$ is not the size of the original array -- the array size is $n=2^k$, and therefore $k = \log_2(n)$.
+So we get the following final complexity in the size of the array:
+$O(k\cdot 2^k) = O(\log_2(n)\cdot n) = O(n\log(n))$
 
 The linearithmic complexity of Mergesort is much much faster than the algorithms from [Chapter @sec:sorting-1],
 which are all quadratic, $O(n^2)$.
@@ -82,11 +84,10 @@ Also note that not all levels are completely full with $n$ elements, but this do
 
 ### Quicksort complexity {#sorting-2:quicksort-complexity}
 
-To analyse Quicksort, we first analyse the functions for finding the pivot and partitioning an interval of length $k$.
-All the pivot selection strategies above take constant time for any $k$, so
-the total cost of partitioning is constrained by how far the lower and upper pointers can move towards each other.
+To analyse Quicksort, we first analyse the function partitioning an interval of length $k$.
+The total cost of partitioning is constrained by how far the lower and upper pointers can move towards each other.
 
--   In each step of the `while`-loop, either *low* or *high* (or both) moves one step.
+-   In each step of the `repeat`-loop, *lower* or *upper* (or both) move at least one step.
 -   Since the pointers always move towards each other, it will take at most $k$ steps until they meet.
 -   So, the running time of the partition function is $O(k)$.
 
@@ -101,20 +102,20 @@ Here is a visualisation illustrating the running time analysis of the partition 
 #### Worst-case complexity
 
 Quicksort's worst case will occur when the pivot does a poor job of breaking the array,
-that is, when one partition becomes empty, and the other contains $n-1$ elements.
+that is, when one partition becomes empty, and the other contains $n{-}1$ elements.
 
 -   The pivot partitions the array into two parts:
-    one of size $0$ and the other of size $n-1$.
-    This requires $n-1$ units of work.
+    one of size $0$ and the other of size $n{-}1$.
+    This requires $n{-}1$ units of work.
 -   In the second level, the pivot breaks it into two parts:
     one of size $0$ and the other of size $n-2$.
     This requires $n-2$ units of work.
--   In the third level, the pivot breaks it into two parts:
+<!-- -   In the third level, the pivot breaks it into two parts:
     one of size $0$ and the other of size $n-3$.
-    This requires $n-3$ units of work.
+    This requires $n-3$ units of work. -->
 -   And so on until the last level, where the pivot breaks a partition of size $2$ into two parts:
     one of size $0$ and the other of size $1$.
-    This requires a single unit of work.
+    This requires one unit of work.
 
 Thus, the total amount of work is determined by the summation:
 
@@ -145,15 +146,15 @@ In @sec:analysis-1:complexity-cases we argued why we usually are not interested 
 but Quicksort is an exception to this.
 It is interesting and useful to analyse the best-case complexity of Quicksort,
 because the best case is so much more common than the worst case (in normal circumstances).
-The very best case occurs if we always selects the best possible pivot,
+The very best case occurs if we always select the best possible pivot,
 which is the one that always partitions the array into equal-sized parts.
 
 -   The pivot partitions the array into two halves of size $n/2$ each.
     This requires $O(n)$ amount of work.
 -   For each of the two partitions, the pivot breaks it into halves of size $n/4$ each.
     This requires $O(n)$ amount of work.
--   For each of the four partitions, the pivot breaks it into halves of size $n/8$ each.
-    This requires $O(n)$ amount of work.
+<!-- -   For each of the four partitions, the pivot breaks it into halves of size $n/8$ each.
+    This requires $O(n)$ amount of work. -->
 -   And so on until the last level, where we reach $n$ partitions each of size $1$.
     This requires $O(n)$ amount of work.
 
