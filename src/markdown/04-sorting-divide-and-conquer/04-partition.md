@@ -1,5 +1,5 @@
 
-## Quicksort partitioning and pivot selection {#sorting-2:partitioning}
+## Quicksort partitioning {#sorting-2:partitioning}
 
 ::: TODO
 - Prio 1: update figures to reflect variable names (lower, upper)
