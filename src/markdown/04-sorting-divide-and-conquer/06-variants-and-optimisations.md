@@ -7,46 +7,35 @@
 - Prio 1: join the two texts about backoff sorting algorithm
 :::
 
+In this section we discuss various variants and optimisations
+of the basic Mergesort and Quicksort algorithms.
+
 ### Using a backoff sorting algorithm {#sorting-2:backoff-algorithm}
 
-Mergesort is much faster than Insertion and Selection sort for large arrays because of the better complexity.
-But when the arrays are small (perhaps 50 elements or so), the "slower" algorithms are actually faster
--- the reason for this is that Mergesort is more complex which leads to larger constant factors.
+Mergesort and Quicksort are much faster than Insertion and Selection sort for large arrays because of the better complexity.
+But when the arrays are small (perhaps fewer than 50 elements), the "slower" algorithms are actually faster.
+The reason for this is that Mergesort and Quicksort are more complex which leads to larger constant factors.
 
 This fact, that there are algorithms that are faster on small arrays, can be used for a very simple optimisation.
-Whenever the size of the input array is small enough (say, less than 50 elements),
-we can call Insertion or Selection sort on that array instead of continuing with Mergesort.
+Whenever the size of the array interval is small enough,
+we can call Insertion or Selection sort on that interval instead of continuing with Mergesort or Quicksort.
 
-Note that this will not change the time complexity of the implementation, but it can nonetheless improve the speed by some factor.
+Note that this will not change the time complexity of the implementation,
+but it can nonetheless improve the speed by a considerable amount.
 Also note that the exact cutoff depends a lot on what computer you have, what programming language you use, etc.
-The only way to know which array size is the optimal cutoff is to do a lot of testing
--- but a rule of thumb is that it is probably faster to use Insertion sort on an array of up to 50 elements.
-
-
-#### Backing off to Insertion sort
-
-<!-- OPENDSA: START -->
-A significant improvement can be gained by recognising that Quicksort is relatively slow when the array is small.
-This might not seem to be relevant if most of the time we sort large arrays,
-nor should it matter how long Quicksort takes in the rare instance when a small array is sorted because it will be fast anyway.
-But you should notice that Quicksort itself sorts many, many small arrays!
-This happens as a natural by-product of the divide-and-conquer approach.
-
-A simple improvement is to replace Quicksort with a faster sort for smaller array intervals.
-<!-- OPENDSA: END -->
-This is a very common improvement, and usually one uses Insertion sort as the backoff algorithm.
-Now, at what size should we switch to Insertion sort?
-The answer can only be determined by empirical testing, but on modern machines the answer is probably somewhere between 10 and 100.
+The only way to know which interval size is the optimal cutoff is to do a lot of empirical testing,
+but on modern machines the answer is probably somewhere between 10 and 100.
 
 
 ### Bottom-up Mergesort {#sorting-2:bottomup-mergesort}
 
-If you look at the figure above that showed all the splitting steps,
-you might wonder why all this recursive splitting is necessary in the first place.
-We will anyway have to split all the way down to a bunch of singleton arrays before we can start merging.
+Mergesort starts by cutting up the array in smaller and smaller slices,
+and it has to split all the way down to a bunch of singleton arrays before it can start merging them.
+This can be seen in the left part of @fig:mergesort-split-merge`\parpageref{}`{=latex}, which shows all the splitting steps.
+Is all this recursive splitting really necessary?
 
 There is a version of Mergesort that short-circuits the splitting
-by dividing the whole array into singleton arrays already at the start.
+by dividing the whole array into singleton arrays already from the start.
 Then it does one pass over this whole array of arrays and merges each pair of singletons into two-element arrays.
 And then each pair of two-element arrays into four-element arrays, and so on until we have merged the whole array.
 The structure is exactly as the figure earlier showing the merging steps.
@@ -67,15 +56,30 @@ $$ [3, 88, 65, 34, 42, 67, 7, 65, 99, 8] $$
 
 We can start by dividing it into already-sorted arrays, which are called *runs*:
 
-$$ [3, 88],  [65],  [34, 42, 67],  [7, 65, 99],  [8] $$
+$$ [3, 88], \; [65], \; [34, 42, 67], \; [7, 65, 99], \; [8] $$
 
 Now we can continue merging smaller arrays into larger.
 This version is called *run-based Mergesort*, and it is one of the most efficient sorting algorithms.
 For example, it is what Python uses as its standard sorting algorithm.
 
-There is a lot more that can be said about run-based Mergesort.
-One thing that has a big effect on the efficiency is in which order we choose to merge the runs
+<!-- There is a lot more that can be said about run-based Mergesort. -->
+One thing that has a big effect on the runtime is in which order we choose to merge the runs
 -- we want the runs to be as equal as possible in size.
+But we do not discuss different strategies for doing that, it is out of scope for this introductory book.
+
+<!-- Not included, because we don't have space for explaining why it works to use a queue:
+    function runbasedMergesort(list):
+        q = new Queue()
+        for elem in list:
+            if q is empty or elem < run[-1]:
+                run = []
+                q.enqueue(run)
+            run.append(elem)
+        while len(q) > 1:
+            list1, list2 = q.dequeue(), q.dequeue()
+            q.enqueue(merge(list1, list2))
+        return q.dequeue()
+-->
 
 :::: online
 There are many different strategies to do this,
@@ -94,58 +98,55 @@ In this section we discuss some variants of Quicksort, and things we can do to i
 
 As explained in @sec:sorting-2:quicksort-complexity, if we use a random pivot we get a good asymptotic behaviour,
 because the expected worst-case complexity will be $O(n\log(n))$.
-
 One alternative to using a random pivot is to *shuffle* the array before sorting, that is, rearranging it in random order.
 This only has to be done once before Quicksort begins, not in every recursive call.
-The advantage to doing this is that then we can safely use the simplest pivot selection strategy.
-And if we use the take-first pivot strategy we do not have to swap the pivot with the first element at the start of every partitioning.
-Depending on the computer and programming language, this can yield a slight improvement compared to using a random pivot.
+The main advantage is that then we can safely use the simplest pivot selection strategy, take-first (see @sec:sorting-2:pivot-selection).
+<!-- And if we use the take-first pivot strategy we do not have to swap the pivot with the first element at the start of every partitioning.
+Depending on the computer and programming language, this can yield a slight improvement compared to using a random pivot. -->
 
 
 #### Alternative partitioning approaches
 
-The partitioning algorithm we described previously is called *Hoare* partitioning
-(named after the computer scientist C.A.R. Hoare).
-There is another common partitioning algorithm, where both pointers start at the left side and move to the right
--- but one of them moves faster than the other.
-This algorithm is called *Lomuto* partitioning (named after Nico Lomuto).
-In this algorithm we still have two pointers, but both start at the beginning of the array interval and move upwards.
-Below we call them $\mathit{low}$ and $\mathit{high}$, where $\mathit{low}\leq\mathit{high}$.
-The invariant is that the elements from $\mathit{start}$ to $\mathit{low}-1$ are always less than the pivot,
-and the elements from $\mathit{low}$ to $\mathit{high}$ are greater than or equal to the pivot.
-In Lomuto's partitioning scheme we start by putting the pivot at the *end* of the interval, not the beginning.
+The algorithm from @sec:sorting-2:partitioning is called *Hoare* partitioning;
+another common algorithm is *Lomuto* partitioning.^[
+    The algorithms are named after the computer scientists C.A.R. Hoare and Nico Lomuto.
+]
+Both use two pointers *lower* and *upper*,
+but in Lomuto's algorithm both pointers begin at the *start* of the interval and move in the same direction.
+The invariant is that elements between the start of the interval and *lower* are smaller than the pivot,
+and elements between *lower* and *upper* are larger or equal.
+Furthermore, the pivot is swapped with the *last* element, not the first.
 
-    partition(arr, start, end, p) -> Int:
-        swap(arr, p, end)             // Swap the pivot with the last element in the interval.
-        pivot = arr[start]            // Remember the pivot value, and
-        low = start                   // initialise the lower pointer.
-        for high in start .. end-1:   // Iterate the upper pointer over the entire interval.
-            if arr[high] <= pivot:
-                swap(arr, low, high)  // Swap lower and upper elements if upper is smaller than pivot,
-                low += 1              // and increase the lower pointer.
-        swap(arr, end, low)           // Finally, swap the pivot into place, and
-        return low                    // return the new position of the pivot.
+    function partition(arr, start, end, p) -> Int:
+        swap(arr, p, end)              // Swap the pivot with the last element.
+        pivot = arr[start]             // Remember the pivot value, and
+        lower = start                  // initialise the lower pointer.
+        for upper in start .. end-1:   // Iterate the upper pointer over the interval.
+            if arr[upper] <= pivot:        // If the upper element is smaller than the pivot,
+                swap(arr, lower, upper)        // Swap the lower and upper elements,
+                lower += 1                     // and increase the lower pointer.
+        swap(arr, end, lower)          // Finally, swap the pivot into place, and
+        return lower                   // return the new position of the pivot.
 
-As you can see, Lomuto's partitioning scheme gives very simple and clean implementation,
-but it is usually somewhat less efficient than Hoare's, because it makes more swaps.
-It also does not work very well if the array contains many equal elements.
+Lomuto's partitioning scheme makes for a very simple and intuitive implementation,
+but it is slightly less efficient than Hoare's, because it makes more swaps.
+It also does not work well for arrays with many equal elements.
 
 
 #### Three-way quicksort
 
 If the array contains many equal elements, there is a small optimisation we can do to the partitioning scheme.
-Our current formulation divides the array into one lower part, then the pivot, and finally the upper part.
+The Hoare algorithm in @sec:sorting-2:partitioning divides the array into one lower part, then the pivot, and finally the upper part.
 If the array happens to contain many duplicates of the pivot, it would be useful to put all of them next to each other.
-This means that the algorithm divides the array into *three* parts:
+This means that we should partition the array into *three* parts:
 the lower part, the equal part, and the upper part.
-Our partitioning algorithm then has to return *two* indices, giving the end of the lower part and the beginning of the upper.
+Our improved partitioning algorithm then has to return *two* indices, giving the end of the lower part and the beginning of the upper.
 Assuming that we have such an algorithm, the final Quicksort algorithm can be described like this:
 
-1.  Select an initial pivot from the interval $\mathit{start}\ldots\mathit{end}$.
-2.  Partition the interval using the pivot.
-    Assume that the partitioning returns the positions $p$ (the end of the lower part)
-    and $q$ (the start of the upper part).
-3.  Sort the interval $\mathit{start}\ldots p$ and the interval $q\ldots\mathit{end}$.
+1.  Select an initial pivot.
+2.  Partition the interval *start...end* by the pivot, returning indices *p* and *q*.
+    Everything between *p*+1 and *q*--1 is now equal to the pivot.
+3.  Sort the interval *start...p*, and the interval *q...end*.
 
 Three-way partitioning is also called the *Dutch national flag problem*,
 and the most common algorithm for solving it is a modification the Lomuto partitioning scheme from above.
