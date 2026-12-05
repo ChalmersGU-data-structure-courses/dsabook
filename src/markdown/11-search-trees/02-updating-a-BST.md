@@ -128,7 +128,7 @@ Yes, this works because we know that the largest key in a subtree is never an in
 So, when we delete the largest (or smallest) key in the subtree
 we know that we will have one of the two easy cases.
 This means that we will not have to continue deleting keys indefinitely.
-The procedure is formalised in [](alg:bst-remove).
+The procedure is formalised in [](#alg:bst-remove).
 
 The next question is, how do we find the largest key in a tree?
 This is easy, we just go as far to the right as possible -- then we will end up in the largest element.
