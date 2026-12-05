@@ -88,6 +88,17 @@ and the following blog post gives a good introduction if you are interested:
 > https://www.wild-inter.net/publications/munro-wild-2018
 ::::
 
+#### Use a single temporary array for Mergesort
+
+The implementation in [](#alg:mergesort) creates a lot of
+arrays of various sizes, and most of them are small and temporary.
+This is quite inefficient, because it takes some time to allocate memory for a new array,
+which will be be destroyed directly when merge is finished.
+
+We cannot entirely get rid of the extra allocation, Mergesort is not in-place, but a simple optimisation is to create one single auxiliary array before the very first recursive call,
+and reuse this array in all invocations of merge.
+
+For a bottom-up Mergesort, this typically means each iteration merges from one array into the other, and then we switch the arrays and merge back into the original in the next iteration.
 
 ### Quicksort variants {#sorting-2:quicksort-variants}
 
