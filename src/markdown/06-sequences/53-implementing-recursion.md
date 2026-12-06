@@ -91,7 +91,7 @@ sorting algorithms also require recursion.
 
 Fortunately, it is always possible to imitate recursion with a stack.
 Recursive algorithms lend themselves to efficient implementation with a
-stack when the amount of information needed to describe a sub-problem is
+stack when the amount of information needed to describe a subproblem is
 small. For example, Quicksort can
 effectively use a stack to replace its recursion since only bounds
 information for the subarray to be processed needs to be saved.

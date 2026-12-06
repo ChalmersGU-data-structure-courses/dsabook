@@ -5,10 +5,10 @@
 - Done?
 :::
 
-Recursion is a problem-solving method in which we reduce a large problem into one or more smaller sub-problems,
+Recursion is a problem-solving method in which we reduce a large problem into one or more smaller subproblems,
 each of which is of a similar kind as the original problem.
-This means that we can use the same approach again, to reduce each of the sub-problems into even smaller sub-sub-problems,
-and so on until the sub-sub-sub-problems become trivial to solve.
+This means that we can use the same approach again, to reduce each of the subproblems into even smaller sub-subproblems,
+and so on until the sub-sub-subproblems become trivial to solve.
 
 An algorithm is recursive if it calls itself repeatedly.
 The main risk with implementing a recursive algorithm is that it fails to terminate.
@@ -27,7 +27,7 @@ One way to think about it is as "delegation":
 if you want to solve a problem that is too big for you to handle,
 you can divide it into smaller problems, and then delegate each of these problems to a friend --
 you don't have to know how the friend solves their problem, as long as they return a solution back to you.
-The main difference from this analogy, is that a recursive algorithm delegates the sub-problem *to itself* and not to some friend.
+The main difference from this analogy, is that a recursive algorithm delegates the subproblem *to itself* and not to some friend.
 
 ::: {.example #ex:recursive-binsearch}
 #### Example: Recursive binary search
@@ -46,7 +46,7 @@ There will be two base cases, where we do not continue recursing:
 If the search key is smaller or larger than the middle element, we call ourselves with an updated interval.
 Here is pseudocode for recursive binary search.
 Note that we have to give the interval as arguments to the function,
-and our first call must be `binarySearch(arr,key,0,arr.size-1)`.
+and our first call must be `binarySearch(arr, key, 0, arr.size-1)`.
 
 ```pseudo
 function binarySearch(arr, key, start, end):
@@ -61,26 +61,26 @@ function binarySearch(arr, key, start, end):
 
 ### Divide-and-conquer algorithms
 
-Sometimes it is possible to divide a problem into *more than one* sub-problem which we solve recursively,
+Sometimes it is possible to divide a problem into *more than one* subproblem which we solve recursively,
 and this is the basis for *divide-and-conquer* algorithms.
 For divide-and-conquer to be an improvement of a "traditional" iterative solution,
-it is important that each step divides the problem into more than one sub-problems,
-but also that each sub-problem should be approximately the same size.
+it is important that each step divides the problem into more than one subproblems,
+but also that each subproblem should be approximately the same size.
 Divide-and-conquer algorithms are usually very difficult to make iterative,
 so they are the perfect use case for recursion.
 An example of a recursive algorithm that is *not* divide-and-conquer is recursive binary search:
 it divides the problem into *one* smaller problem, not two.
 
-The general idea of divide-and-conquer ([](#alg:divide-and-concquer)) is easy to formulate:
-To solve a problem $p$, we first divide $p$ into several sub-problems of similar size,
-then solve each sub-problem, and finally combine their solutions into the solution of $p$.
+The general idea of divide-and-conquer ([](#alg:divide-and-conquer)) is easy to formulate:
+To solve a problem $p$, we first divide $p$ into several subproblems of similar size,
+then solve each subproblem, and finally combine their solutions into the solution of $p$.
 Note that the final step, to combine the solutions, is as important as dividing the problem.
 
 There are many standard examples of divide-and-conquer algorithms:
 multiplication of large numbers, matrix multiplication,
 geometric algorithms, syntactic parsing, calculating Fourier transforms, and of course, sorting.
 
-::: {.algorithm #alg:divide-and-concquer}
+::: {.algorithm #alg:divide-and-conquer}
 #### Divide and conquer
 To solve a problem $p$ using divide-and-conquer:
 
