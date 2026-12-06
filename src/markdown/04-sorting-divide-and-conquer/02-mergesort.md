@@ -153,28 +153,6 @@ Here is a visualisation for the merge operation.
 ```
 :::
 
-### Using a single temporary array {#sorting-2:mergesort-temp-array}
-
-The implementation in [](#alg:mergesort) creates a lot of
-arrays of various sizes, and most of them are small and temporary.
-This is quite inefficient, because it takes some time to allocate memory for a new array,
-which will be be destroyed directly when merge is finished.
-
-Mergesort is not in-place, so we cannot entirely get rid of the extra allocation,
-but a simple optimisation is to create one single temporary array before the very first recursive call,
-and reuse this array in all invocations of merge.
-If our programming language allows us to define local functions,
-the toplevel function could look something like this:
-
-    function mergeSort(arr):
-        tempArr = new Array(arr.size)
-        function recursiveMergeSort(arr):
-            ... // The same function as mergeSort from before
-        function merge(arrA, arrB):
-            ... // The same function as merge from before,
-            ... // but using tempArr instead of creating a new result array
-        return recursiveMergeSort(arr, tempArr)
-
 
 ::: dsvis
 #### Practice exercise: Merging
