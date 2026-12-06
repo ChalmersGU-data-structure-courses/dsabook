@@ -5,8 +5,8 @@
 - Done?
 :::
 
-Recursion is a problem-solving method where we reduce a large problem into one or more smaller sub-problems,
-where each of the sub-problems are of a similar kind as the original problem.
+Recursion is a problem-solving method in which we reduce a large problem into one or more smaller sub-problems,
+each of which is of a similar kind as the original problem.
 This means that we can use the same approach again, to reduce each of the sub-problems into even smaller sub-sub-problems,
 and so on until the sub-sub-sub-problems become trivial to solve.
 
@@ -27,7 +27,7 @@ One way to think about it is as "delegation":
 if you want to solve a problem that is too big for you to handle,
 you can divide it into smaller problems, and then delegate each of these problems to a friend --
 you don't have to know how the friend solves their problem, as long as they return a solution back to you.
-The main difference with this analogy, is that a recursive algorithm delegates the sub-problem *to itself* and not to some friend.
+The main difference from this analogy, is that a recursive algorithm delegates the sub-problem *to itself* and not to some friend.
 
 ::: {.example #ex:recursive-binsearch}
 #### Example: Recursive binary search
@@ -44,60 +44,61 @@ There will be two base cases, where we do not continue recursing:
 - if the middle element is what we search for
 
 If the search key is smaller or larger than the middle element, we call ourselves with an updated interval.
-Here is pseudocode for recursive binary search
+Here is pseudocode for recursive binary search.
 Note that we have to give the interval as arguments to the function,
 and our first call must be `binarySearch(arr,key,0,arr.size-1)`.
 
 ```pseudo
-    function binarySearch(arr, key, start, end):
-        if start > end: return null     // Base case: the key is not in the array
-        mid = (start + end) / 2
-        if key = arr[mid]: return mid   // Base case: we found the key
-        if key < arr[mid]: return binarySearch(arr, key, start, mid-1)
-        if key > arr[mid]: return binarySearch(arr, key, mid+1, end)
+function binarySearch(arr, key, start, end):
+    if start > end: return null     // Base case: the key is not in the array
+    mid = (start + end) / 2
+    if key = arr[mid]: return mid   // Base case: we found the key
+    if key < arr[mid]: return binarySearch(arr, key, start, mid-1)
+    if key > arr[mid]: return binarySearch(arr, key, mid+1, end)
 ```
 :::
 
 
 ### Divide-and-conquer algorithms
 
-Sometimes it is possible to divide a problem into *more than one* sub-problems which we solve recursively,
+Sometimes it is possible to divide a problem into *more than one* sub-problem which we solve recursively,
 and this is the basis for *divide-and-conquer* algorithms.
 For divide-and-conquer to be an improvement of a "traditional" iterative solution,
-it is important that you in each step divide the problem into more than one sub-problems,
+it is important that each step divides the problem into more than one sub-problems,
 but also that each sub-problem should be approximately the same size.
 Divide-and-conquer algorithms are usually very difficult to make iterative,
 so they are the perfect use case for recursion.
-An example of a recursive algorithm that is *not* divide-and-conquer, is recursive binary search:
+An example of a recursive algorithm that is *not* divide-and-conquer is recursive binary search:
 it divides the problem into *one* smaller problem, not two.
 
 The general idea of divide-and-conquer ([](#alg:divide-and-concquer)) is easy to formulate:
-To solve a problem $p$, you first divide $p$ into several sub-problems of similar size,
+To solve a problem $p$, we first divide $p$ into several sub-problems of similar size,
 then solve each sub-problem, and finally combine their solutions into the solution of $p$.
 Note that the final step, to combine the solutions, is as important as dividing the problem.
 
 There are many standard examples of divide-and-conquer algorithms:
 multiplication of large numbers, matrix multiplication,
-geometrical algorithms, syntactic parsing, calculating Fourier transforms, and of course, sorting.
+geometric algorithms, syntactic parsing, calculating Fourier transforms, and of course, sorting.
 
 ::: {.algorithm #alg:divide-and-concquer}
 #### Divide and conquer
 To solve a problem $p$ using divide-and-conquer:
 
-1. Divide $p$ into several smaller problems $p_1$, ..., $p_k$, of similar size,
-2. then solve each of $p_1$, ..., $p_k$ into their solutions $s_1$, ..., $s_k$,
-3. finally combine the solutions $s_1$, ..., $s_k$ into the solution of $p$.
+1. If $p$ is small enough, solve it directly (the base case).
+2. Otherwise, divide $p$ into several smaller problems $p_1$, ..., $p_k$, of similar size,
+3. solve each of $p_1$, ..., $p_k$, giving the solutions $s_1$, ..., $s_k$,
+4. and finally combine the solutions $s_1$, ..., $s_k$ into the solution of $p$.
 :::
 
 #### Divide-and-conquer sorting
 
-In this chapter we will how divide-and-conquer can be used to derive two efficient sorting algorithms, Mergesort and Quicksort.
-Both Mergesort and Quicksort splits the array into two sub-arrays, which can be sorted independently of each other.
+In this chapter we will see how divide-and-conquer can be used to derive two efficient sorting algorithms, Mergesort and Quicksort.
+Both Mergesort and Quicksort split the array into two sub-arrays, which can be sorted independently of each other.
 The key point to making the algorithms efficient is that the sub-arrays must be (approximately) the same size,
-so that the problem sizes are (approximately) halved in each iteration.
+so that the problem sizes are (approximately) halved in each recursive call.
 
 Most divide-and-conquer algorithms spend most of their time in one of the two main steps.
 Either they do the heavy work in the divide step (making combining trivial),
 or most work is in the combine step (making dividing easy).
 Mergesort is of the latter kind, where the main bulk of work goes into *merging* two sorted arrays.
-Quicksort, on the other hand, is divide-heavy and uses most of its time into *partitioning* the array.
+Quicksort, on the other hand, is divide-heavy and spends most of its time into *partitioning* the array.
