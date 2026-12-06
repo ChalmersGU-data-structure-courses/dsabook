@@ -32,6 +32,7 @@ Elements that are equal to the array can go in either half.
 This illustration shows an array segment, and an example of how it can look
 after partitioning using the pivot element $4$:
 
+`\noindent`{=latex}
 ![](images/4.3-partition-overview.svg)
 
 `\noindent`{=latex}
@@ -58,12 +59,12 @@ these details away, see [](#alg:quicksort).
 
 ::: {.algorithm #alg:quicksort}
 #### Algorithm: Quicksort
-
 To sort a segment of an array using Quicksort:
 
-1. If the segment has zero or one elements, it is already sorted.
+1. Stop if the segment has zero or one elements, because it is already sorted.
 2. Select a pivot element.
-3. Partition the segment in-place so that all elements smaller than the pivot are before the pivot, and all larger elements after.
+3. Partition the segment in-place so that
+all elements smaller than the pivot are before the pivot, and all larger elements after.
 4. Recursively sort the small and large elements separately.
 
 Here is pseudocode of the algorithm, where the methods for deciding a pivot and partitioning the segment

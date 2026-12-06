@@ -9,39 +9,45 @@ The problem of sorting an array is well suited for divide-and-conquer algorithms
 Split the array into parts, sort each part, and combine the sorted parts.
 There are a few different ways in which to do the splitting and combining.
 
-The idea of *Mergesort* is to simply split the array in half and recursively
-sort each half.
-That leaves us only with the problem of *merging* two sorted arrays into a
-single sorted array. [](#alg:mergesort)
-defines the high-level algorithm, omitting the details of
-how splitting and merging is performed.
+The idea of *Mergesort* is to
+(1) split the array in half,
+(2) recursively sort each half, and
+(3) *merge* the two sorted halves into the final sorted array.
+Splitting the array is straightforward --
+just create two new arrays of half the size and copy over the elements.
+The merge step is what takes time, and will be covered in the next section.
+
+Unlike our other sorting algorithms, Mergesort is not in-place --
+it makes a sorted copy of the array instead of swapping elements around.
+The main reason is that it is very difficult to implement efficient in-place merging.
+Splitting, on the other hand, is really easy to do in-place:
+we can use indices to define the interval to be sorted recursively,
+just as we do in Binary search (see @sec:sorting-1:binary-search).
+But even if we split in-place, we still have to merge into a separate array.
+
+The high-level algorithm is defined in [](#alg:mergesort),
+omitting the details of how splitting and merging is performed.
 
 ::: {.algorithm #alg:mergesort}
 #### Algorithm: Mergesort
-
 To sort an array using Mergesort:
-If the array has one or zero elements, it is already sorted. Otherwise:
 
-1. Split the array into two halves of (roughly) equal size.
-2. Recursively sort each half.
-3. Merge the two sorted halves into the final sorted array.
+1. Stop if the array has zero or one elements, because it is already sorted.
+2. Split the array into two halves of (roughly) equal size.
+3. Recursively sort each half.
+4. Merge the two sorted halves into the final sorted array.
 
-Unlike our other sorting algorithms, Mergesort is not
-in-place -- it makes a sorted copy of the array instead
-of swapping elements around. Pseudocode:
+The pseudocode for Mergesort can look like this:
 
-    // Make a sorted copy of the array arr (not in-place)
-    mergeSort(arr):
-        if arr.size <= 1:                // Base case: Array has one or zero elements
+```pseudo
+    function mergeSort(arr):
+        if arr.size <= 1:            // Base case: Array has one or zero elements.
             return a copy of arr
-        (in1,in2) = split(arr)           // split arr in two equal sized parts
-        res1 = mergeSort(in1)            // Recursively Mergesort the first half
-        res2 = mergeSort(in2)            // Recursively Mergesort the second half
-        return merge(res1, res2)         // Merge the two sorted halves
-
-Split is a very simple function. In practice it would not even do any copying,
-just use indices to define two segments to be sorted separately.
-Merge is covered in [](#alg:mergesort-merge).
+        (in1,in2) = split(arr)       // Split the array in two equal-sized parts.
+        res1 = mergeSort(in1)        // Recursively sort the first half.
+        res2 = mergeSort(in2)        // Recursively sort the second half.
+        return merge(res1, res2)     // Merge the two sorted halves.
+```
 :::
 
 ::: dsvis
@@ -54,78 +60,63 @@ Here is a visualisation that illustrates how Mergesort works.
 ### Merging {#sorting-2:merging}
 
 The key to Mergesort is an efficient merge operation.
-Merging is easy to specify: Take two sorted arrays and merge them into a single
-sorted array.
-To develop the merge algorithm, consider how to build the result
-array from start to end. The smallest element must be the
-smallest of the first elements of the two input arrays, so that goes first in the output. The second is done the same way, but ignoring the element we
-already copied.
-This image illustrates the process nicely, showing the first
-three steps of merging two input arrays (`[1,3]` and `[2,5,7]`):
+Merging is very easy to specify: take two sorted arrays and merge them into a single sorted array.
+It is a bit more complicated to implement.
+To develop the merge algorithm, consider how to build the result array from start to end.
+The first element must be one of the first elements of the two input arrays, because they are both sorted.
+The second element is decided in the same way, but ignoring the element we already copied.
 
+To accomplish this we need two indices pointing to the next unmerged element in each input array,
+and a third index pointing to the next empty cell in the result array.
+This image tries to illustrate the process,
+showing the first three steps of merging the two input arrays [H,M,T] and [C,I]:
+
+`\noindent`{=latex}
 ![](images/4.2-merge.svg)
 
 `\noindent`{=latex}
 The arrows point to the first element of each array that has not yet been copied,
-and in each step we do a single comparison to determine which element to copy
-(here the comparison results are $1<2$, $2<3$, and $3<5$).
-
-After these three comparisons, the first array is depleted, so we copy the remaining
-elements from the second array ($5$ and $7$) into the last two positions.
-[](#alg:mergesort-merge) gives a full definition of this algorithm.
+and in each step we do a single comparison to determine which element to copy.
+In this case the comparison results were C<H, H<I, and I<M.
+After these three comparisons, we reached the end of the second array,
+so the remaining elements from the first array (M and T) can be copied into the last two positions.
+[](#alg:mergesort-merge) gives a full definition of the merging algorithm.
 
 ::: {.algorithm #alg:mergesort-merge}
 #### Algorithm: Merge
+To merge two sorted arrays into a sorted result array,
+repeat this process until the input arrays are empty:
 
-To copy two sorted arrays into a sorted result array,
-repeat this process until one of the arrays is empty:
+1. Compare the first unmerged elements in the two input arrays.
+2. Copy the smallest of the two to the next free position in the result array.
+3. If one of the input arrays become empty,
+copy the remaining elements from the other array to the end of the result array.
 
-1. Compare the first of the remaining elements in two input arrays.
-2. Copy the smallest of the two to the next position in the result array.
-3. Consume the copied element from the input array.
+There are many ways to implement this general algorithm.
+Here is one possibility, where we keep pointers to the first unmerged elements in each array:
 
-After this process is done, copy all remaining elements from the non-empty
-input array to the end of the result array.
-
-Note that we do not need to remove elements from the input arrays,
-we keep an index for each that points to the first
-element that has not yet been copied:
-
-    // Merge two sorted array
-    merge(arrA, arrB):
-        result = new Array(arrA.size + arrB.size)
-        firstA = 0; firstB = 0              // Pointers to the input arrays
-        i = 0                               // Pointer to the next output position
-        // while there are elements left in both arrays
-        while (firstA < arrA.size and firstB < arrB.size):
-            if arrA[firstA] <= arrB[firstB]:
-                result[i] = arrA[firstA]    // Take from array A
-                firstA += 1
-            else:
-                result[i] = arrB[firstB]    // Take from array B
-                firstB += 1
-            i += 1                          // Move the output position forward
-
-        // Copy all elements from whichever array has remaining elements (only one loop runs)
-        for x in firstA .. arrA.size-1:
-            result[i] = arrA[x]
-            i += 1
-        for x in firstB .. arrB.size-1:
-            result[i] = arrB[x]
-            i += 1
+```pseudo
+    function merge(left, right):
+        result = new Array(left.size + right.size)
+        j = k = 0  // j (k) points to the next unmerged elements in the left (right) array.
+        for i in 0 .. result.size-1:
+            // If the right array is empty, or the left element is the smallest:
+            if k >= right.size or left[j] <= right[k]:
+                result[i] = left[j]
+                j += 1
+            else: // Otherwise the left array is empty, or the right element is the smallest:
+                result[i] = right[k]
+                k += 1
         return result
-
+```
 :::
 
-Note how `merge(a,b)` relies on both `a` and `b` being sorted; this is a precondition of the function.
-Its postcondition is that the merged result is also sorted,
+Note how merge relies on both input arrays being sorted;
+so this is a *precondition* of the function.
+Its *postcondition* is that the merged result is also sorted,
 and contains all elements from both input arrays.
 
 ### Mergesort example
-
-Understanding how recursion works is central to understanding Mergesort.
-For an example like `[D,A,C,B]`,
-the first merge is `merge([D],[A])`, then `merge([C],[B])` and finally `merge([A,D],[B,C])`.
 
 @fig:mergesort-split-merge illustrates all split and merge steps performed for a larger example of $n=11$ elements.
 Sometimes we cannot split evenly, so the array sizes in each level can differ by $\pm 1$.
@@ -137,11 +128,20 @@ Sometimes we cannot split evenly, so the array sizes in each level can differ by
 ](images/4.2-split-and-merge.svg){#fig:mergesort-split-merge}
 
 Note that the illustration does not reflect the order in which the split and merge steps are performed.
-The first merge would be `merge([A],[L])`, then `merge([A,L],[G])`, followed by `merge([O],[R])`.
-The subarray `[A,L,G,O,R,I]` will be entirety sorted, *before* the algorithm even splits `[T,H,M,I,C]` up.
+It might look like all splits are done first and then everything is merged,
+but in reality the steps are intertwined.
+To understand when splitting and merging are performed you need to understand how recursion works.
+The very first merge will be of [A] and [L],
+and this will be done *before* both [O,R,I] and [T,H,M,I,C] are split.
+After [A] and [L] are merged to [A,L], this will be merged with [G] into [A,L,G].
+It's not until now that [O,R,I] is split, and
+the subarray [A,L,G,O,R,I] will be entirety sorted, *before* the algorithm even splits up [T,H,M,I,C].
 
-Also note how each split step corresponds to a merge step, for instance since one of the splits results in `[A,L,G]`,
-one of the merges has to result in `[A,G,L]`. An easy mistake to make when drawing the merge steps is to think that `[G]` and `[O]` should be merged, but `[G,O]` is not an input array to any recursive call.
+Also note how each split step corresponds to a merge step.
+For instance, since one of the splits results in [A,L,G], one of the merges has to result in [A,G,L].
+An easy mistake to make when drawing the merge steps is to think that [G] and [O] should be merged,
+but [G,O] is not an input to any recursive call.
+
 
 ::: dsvis
 Here is a visualisation for the merge operation.
@@ -149,6 +149,29 @@ Here is a visualisation for the merge operation.
 ``` {.jsav-animation src="Sorting/mergesortCON.js" name="Merging Slideshow"}
 ```
 :::
+
+### Using a single temporary array {#sorting-2:mergesort-temp-array}
+
+The implementation in [](#alg:mergesort) creates a lot of
+arrays of various sizes, and most of them are small and temporary.
+This is quite inefficient, because it takes some time to allocate memory for a new array,
+which will be be destroyed directly when merge is finished.
+
+Mergesort is not in-place, so we cannot entirely get rid of the extra allocation,
+but a simple optimisation is to create one single temporary array before the very first recursive call,
+and reuse this array in all invocations of merge.
+If our programming language allows us to define local functions,
+the toplevel function could look something like this:
+
+    function mergeSort(arr):
+        tempArr = new Array(arr.size)
+        function recursiveMergeSort(arr):
+            ... // The same function as mergeSort from before
+        function merge(arrA, arrB):
+            ... // The same function as merge from before,
+            ... // but using tempArr instead of creating a new result array
+        return recursiveMergeSort(arr, tempArr)
+
 
 ::: dsvis
 #### Practice exercise: Merging

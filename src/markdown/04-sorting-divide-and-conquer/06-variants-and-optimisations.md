@@ -44,6 +44,11 @@ Bottom-up Mergesort can be implemented without recursion,
 where every level instead becomes an iteration in an outer loop.
 But just as the top-down variant it still needs to allocate additional space for the merging.
 
+Bottom-up Mergesort is easy to implement using a single temporary array,
+as described in @sec:sorting-2:mergesort-temp-array.
+In each iteration we merge from one array into the other,
+and then we switch the arrays and merge back into the original in the next iteration.
+
 #### Run-based Mergesort
 
 If we implement bottom-up Mergesort we can be even smarter.
@@ -87,18 +92,6 @@ and the following blog post gives a good introduction if you are interested:
 
 > https://www.wild-inter.net/publications/munro-wild-2018
 ::::
-
-#### Use a single temporary array for Mergesort
-
-The implementation in [](#alg:mergesort) creates a lot of
-arrays of various sizes, and most of them are small and temporary.
-This is quite inefficient, because it takes some time to allocate memory for a new array,
-which will be be destroyed directly when merge is finished.
-
-We cannot entirely get rid of the extra allocation, Mergesort is not in-place, but a simple optimisation is to create one single auxiliary array before the very first recursive call,
-and reuse this array in all invocations of merge.
-
-For a bottom-up Mergesort, this typically means each iteration merges from one array into the other, and then we switch the arrays and merge back into the original in the next iteration.
 
 ### Quicksort variants {#sorting-2:quicksort-variants}
 
