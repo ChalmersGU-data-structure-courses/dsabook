@@ -9,13 +9,14 @@ The problem of sorting an array is well suited for divide-and-conquer algorithms
 Split the array into parts, sort each part, and combine the sorted parts.
 There are a few different ways in which to do the splitting and combining.
 
-The idea of *Mergesort* is to
-(1) split the array in half,
-(2) recursively sort each half, and
-(3) *merge* the two sorted halves into the final sorted array.
+The basic idea of *Mergesort* is to
+split the array in half,
+recursively sort each half, and finally
+*merge* the two sorted halves.
 Splitting the array is straightforward --
 just create two new arrays of half the size and copy over the elements.
-The merge step is what takes time, and will be covered in the next section.
+The merge step is more complicated because it must return a sorted list;
+it will be covered in the next section.
 
 Unlike our other sorting algorithms, Mergesort is not in-place --
 it makes a sorted copy of the array instead of swapping elements around.
@@ -68,19 +69,9 @@ The second element is decided in the same way, but ignoring the element we alrea
 
 To accomplish this we need two indices pointing to the next unmerged element in each input array,
 and a third index pointing to the next empty cell in the result array.
-This image tries to illustrate the process,
-showing the first three steps of merging the two input arrays [H,M,T] and [C,I]:
-
-`\noindent`{=latex}
-![](images/4.2-merge.svg)
-
-`\noindent`{=latex}
-The arrows point to the first element of each array that has not yet been copied,
-and in each step we do a single comparison to determine which element to copy.
-In this case the comparison results were C<H, H<I, and I<M.
-After these three comparisons, we reached the end of the second array,
-so the remaining elements from the first array (M and T) can be copied into the last two positions.
-[](#alg:mergesort-merge) gives a full definition of the merging algorithm.
+In each iteration we compare the next elements in the input arrays,
+and copy the smallest one to the result, then we increase the corresponding index pointers.
+The formal process is shown in [](#alg:mergesort-merge).
 
 ::: {.algorithm #alg:mergesort-merge}
 #### Algorithm: Merge
@@ -96,21 +87,33 @@ There are many ways to implement this general algorithm.
 Here is one possibility, where we keep pointers to the first unmerged elements in each array:
 
 ```pseudo
-    function merge(left, right):
-        result = new Array(left.size + right.size)
-        j = k = 0  // j (k) points to the next unmerged elements in the left (right) array.
-        for i in 0 .. result.size-1:
-            // If the right array is empty, or the left element is the smallest:
-            if k >= right.size or left[j] <= right[k]:
-                result[i] = left[j]
-                j += 1
-            else: // Otherwise the left array is empty, or the right element is the smallest:
-                result[i] = right[k]
-                k += 1
-        return result
+   function merge(left, right):
+      result = new Array(left.size + right.size)
+      j = k = 0  // j (k) points to the next unmerged elements in the left (right) array.
+      for i in 0 .. result.size-1:
+         // If the right array is empty, or the left element is the smallest:
+         if k >= right.size or (j < left.size and left[j] <= right[k]):
+            result[i] = left[j]
+            j += 1
+         else: // Otherwise the left array is empty, or the right element is the smallest:
+            result[i] = right[k]
+            k += 1
+      return result
 ```
 :::
 
+Below is an illustration of the algorithm,
+showing the first three steps of merging the two input arrays [H,M,T] and [C,I].
+The arrows point to the first element of each array that has not yet been copied,
+and in each step we do a single comparison to determine which element to copy.
+In this case the comparison results are C<H, H<I, and I<M.
+After these three comparisons we reach the end of the second array,
+so the remaining elements from the first array (M and T) can be copied into the last two positions.
+
+`\noindent`{=latex}
+![](images/4.2-merge.svg)
+
+`\noindent`{=latex}
 Note how merge relies on both input arrays being sorted;
 so this is a *precondition* of the function.
 Its *postcondition* is that the merged result is also sorted,
