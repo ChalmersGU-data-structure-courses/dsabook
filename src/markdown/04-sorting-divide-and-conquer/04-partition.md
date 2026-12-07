@@ -24,47 +24,9 @@ so the first thing we do is to swap it there before partitioning the rest of the
 After the partitioning is finished and the pointers have passed each other,
 the upper pointer will point to the last element in the lower part.
 This is the final position of the pivot, so we can swap it into place.
+The procedure is described in more detail in [](#alg:partition).
 
-::: {.algorithm #alg:partition}
-#### Algorithm: Quicksort partition
-
-To partition an array segment [*start*, *end*] around a pivot in initial position $p$:
-
-1.  Swap $p$ and *start*, to keep the pivot out of the way.
-2.  Initialise the *lower* and *upper* pointers to *start*+1 and *end* respectively.
-3.  Repeat until the pointers have passed each other:
-    Move *lower* and *upper* towards each other;
-    whenever the lower element is larger than the pivot, and the upper is smaller, swap them.
-4.  Swap *upper* with *start* (which is where we put the pivot in step 1).
-5.  Finally, Quicksort needs to know the final position of the pivot
-    to be able to sort the two partitions recursively, so return the *upper* pointer.
-
-Here is pseudocode for the algorithm.
-Notice that we do not use a while loop,
-because we test if the pointers have passed each other *before* swapping them.
-
-```pseudo
-    function partition(arr, start, end, p) -> Int:
-        swap(arr, start, p)
-        pivot = arr[start]
-        lower = start+1; upper = end
-        repeat:
-            while lower <= upper and arr[lower] < pivot:
-                lower += 1
-            while lower <= upper and arr[upper] > pivot:
-                upper -= 1
-            if lower > upper:
-                break
-            swap(arr, lower, upper)
-            lower += 1; upper -= 1
-        swap(arr, start, upper)
-        return upper
-```
-:::
-
-
-<!-- TODO: The figures need to be updated to the names lower and upper -->
-
+#### Partitioning example
 Here is a step-by-step example of partitioning.
 
 1.  First we select a pivot element:
@@ -100,14 +62,49 @@ Here is a step-by-step example of partitioning.
     `\noindent`{=latex}
     ![](images/4.3-partition-6.svg)
 
-Note that the partitioning is done completely in-place.
-This is different from Mergesort where we need to allocate space for a temporary array.
+Note that the partitioning is done completely in-place;
+this is different from Mergesort where we need to allocate space for a temporary array.
 After the partitioning is finished we know the following:
 
 -   The pivot is in its final position in the sorted array, so it will never have to be touched again.
 -   The left part is not sorted, but all the elements smaller than the pivot are present.
     This means that we can recursively sort the left part.
 -   The same for the right part.
+
+::: {.algorithm #alg:partition}
+#### Algorithm: Quicksort partition
+
+To partition an array segment [*start*, *end*] around a pivot in initial position $p$:
+
+1.  Swap $p$ and *start*, to keep the pivot out of the way.
+2.  Initialise the *lower* and *upper* pointers to *start*+1 and *end* respectively.
+3.  Repeat until the pointers have passed each other:
+    Move *lower* and *upper* towards each other;
+    whenever the lower element is larger than the pivot, and the upper is smaller, swap them.
+4.  Swap *upper* with *start* (which is where we put the pivot in step 1).
+5.  Finally, Quicksort needs to know the final position of the pivot
+    to be able to sort the two partitions recursively, so return the *upper* pointer.
+
+Here is pseudocode for the algorithm;
+note that we need to test that the pointers haven't passed each other before swapping them.
+
+```pseudo
+   function partition(arr, start, end, p) -> Int:
+      pivot = arr[p]
+      swap(arr, start, p)   // Swap the pivot out of the way.
+      lower = start+1; upper = end
+      while lower <= upper:
+         while lower <= upper and arr[lower] < pivot:
+            lower += 1   // Move lower until there is a misplaced element.
+         while lower <= upper and arr[upper] > pivot:
+            upper -= 1   // Move upper until there is a misplaced element.
+         if lower <= upper:
+            swap(arr, lower, upper)  // Swap the misplaced elements.
+            lower += 1; upper -= 1
+      swap(arr, start, upper)  // Swap the pivot into its final position.
+      return upper
+```
+:::
 
 
 ::: dsvis
