@@ -14,8 +14,8 @@ But how efficient are Mergesort and Quicksort -- are they substantially faster t
 It is not trivial to analyse the complexity of Mergesort, because it is a recursive algorithm,
 and reasoning about recursion is difficult in general.
 However, we can visualise how Mergesort works in a way that will make the complexity clearer.
-The basic idea is shown in @fig:mergesort-split-merge,
-where we can see that there are $O(log(n))$ "merging levels", and each level has the same size, $n$.
+The basic idea is shown in @fig:mergesort-split-merge`\parpageref{}`{=latex},
+where we can see that there are $O(\log(n))$ "merging levels", and each level has the same size, $n$.
 
 #### If the size is a power of two
 
