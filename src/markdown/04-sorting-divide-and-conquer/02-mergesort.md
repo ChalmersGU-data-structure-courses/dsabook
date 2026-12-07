@@ -67,21 +67,21 @@ To develop the merge algorithm, consider how to build the result array from star
 The first element must be one of the first elements of the two input arrays, because they are both sorted.
 The second element is decided in the same way, but ignoring the element we already copied.
 
-To accomplish this we need two indices pointing to the next unmerged element in each input array,
+To accomplish this we use two indices pointing to the next unmerged element in each input array,
 and a third index pointing to the next empty cell in the result array.
 In each iteration we compare the next elements in the input arrays,
 and copy the smallest one to the result, then we increase the corresponding index pointers.
-The formal process is shown in [](#alg:mergesort-merge).
+The process is described in [](#alg:mergesort-merge).
 
 ::: {.algorithm #alg:mergesort-merge}
 #### Algorithm: Merge
 To merge two sorted arrays into a sorted result array,
-repeat this process until the input arrays are empty:
+repeat this process until all elements from both input arrays have been merged:
 
 1. Compare the first unmerged elements in the two input arrays.
 2. Copy the smallest of the two to the next free position in the result array.
-3. If one of the input arrays become empty,
-copy the remaining elements from the other array to the end of the result array.
+3. When one of the input arrays runs out of unmerged elements,
+copy the remaining elements from the other array.
 
 There are many ways to implement this general algorithm.
 Here is one possibility, where we keep pointers to the first unmerged elements in each array:
