@@ -68,7 +68,7 @@ A slightly different use of the term invariant is what is sometimes called a *lo
 something that holds in every iteration of a loop, or more generally throughout the execution
 of an algorithm.
 
-A simple example of this is in binary search. At every point of the algorithm, there is
+A simple example of this is in Binary search. At every point of the algorithm, there is
 a gradually shrinking search interval. The invariant is that if the element we are
 searching for is in the array, then it must be inside the search interval.
 We maintain this invariant by only excluding elements from the search interval,

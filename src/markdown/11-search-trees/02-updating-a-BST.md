@@ -73,7 +73,7 @@ In pseudocode this can look like follows:
 Note that the function in [](#alg:bst-add-recursive) is actually not
 the "real" function for adding a key to a BST,
 but instead an internal *helper* function.
-The toplevel function will have to call the helper with the `root` as the argument,
+The top-level function will have to call the helper with the `root` as the argument,
 and also update the `root` with the result, like this:
 
     function add(bst, key):

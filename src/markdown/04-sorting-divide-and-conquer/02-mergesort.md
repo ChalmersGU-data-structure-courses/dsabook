@@ -27,7 +27,7 @@ just as we do in Binary search (see @sec:sorting-1:binary-search).
 But even if we split in-place, we still have to merge into a separate array.
 
 The high-level algorithm is defined in [](#alg:mergesort),
-omitting the details of how splitting and merging is performed.
+omitting the details of how splitting and merging are performed.
 
 ::: {.algorithm #alg:mergesort}
 #### Algorithm: Mergesort
@@ -79,7 +79,7 @@ To merge two sorted arrays into a sorted result array,
 repeat this process until all elements from both input arrays have been merged:
 
 1. Compare the first unmerged elements in the two input arrays.
-2. Copy the smallest of the two to the next free position in the result array.
+2. Copy the smaller of the two to the next free position in the result array.
 3. When one of the input arrays runs out of unmerged elements,
 copy the remaining elements from the other array.
 
@@ -95,7 +95,7 @@ Here is one possibility, where we keep pointers to the first unmerged elements i
          if b >= arrB.size or (a < arrA.size and arrA[a] <= arrB[b]):
             result[i] = arrA[a]
             a += 1
-         else: // Otherwise we reached the end of arrA, or the arrB element is the smallest:
+         else: // Otherwise we have reached the end of arrA, or the arrB element is the smallest:
             result[i] = arrB[b]
             b += 1
       return result
@@ -136,8 +136,8 @@ To understand when splitting and merging are performed you need to understand ho
 The very first merge will be of [A] and [L],
 and this will be done *before* both [O,R,I] and [T,H,M,I,C] are split.
 After [A] and [L] are merged to [A,L], this will be merged with [G] into [A,L,G].
-It's not until now that [O,R,I] is split, and
-the subarray [A,L,G,O,R,I] will be entirety sorted, *before* the algorithm even splits up [T,H,M,I,C].
+Only then is [O,R,I] split, and
+the subarray [A,L,G,O,R,I] will be entirerly sorted, *before* the algorithm even splits up [T,H,M,I,C].
 
 Also note how each split step corresponds to a merge step.
 For instance, since one of the splits results in [A,L,G], one of the merges has to result in [A,G,L].
@@ -163,7 +163,7 @@ Here is a Mergesort warmup exercise to practice merging.
 :::
 
 ::: dsvis
-#### Practice exercise: Merge sort
+#### Practice exercise: Mergesort
 
 Now here is a full proficiency exercise to put it all together.
 

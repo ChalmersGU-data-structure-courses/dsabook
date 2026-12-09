@@ -95,7 +95,7 @@ and the following blog post gives a good introduction if you are interested:
 Mergesort as it is described in @sec:sorting-2:mergesort creates a lot of
 arrays of various sizes, and most of them are small and temporary.
 This is quite inefficient, because it takes some time to allocate memory for a new array,
-which will be be destroyed directly when merge is finished.
+which will be destroyed directly when merge is finished.
 
 Mergesort is not in-place, so we cannot entirely get rid of the extra allocation,
 but a simple optimisation is to create one single temporary array before the very first recursive call,

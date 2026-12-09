@@ -97,7 +97,7 @@ A complete implementation is as follows.
 
 
 ::: dsvis
-Here is a warmup practice exercise for Heapsort.
+Here is a warm-up practice exercise for Heapsort.
 
 ```{.jsav-embedded src="Sorting/HeapsortStepPRO.html" type="ka" name="Heapsort RemoveMax Proficiency Exercise"}
 ```
