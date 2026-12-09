@@ -50,7 +50,7 @@ Can all three operations be implemented, and how efficient can they be made?
 :   This operation can be implemented on both data structures.
     However, with a normal array we will have to use *linear search*
     (see @sec:sorting-1:linear-search), which is very slow.
-    A sorted array on the other hand will be orders of magnitudes faster,
+    A sorted array on the other hand will be orders of magnitude faster,
     because we can use *binary search* (see @sec:sorting-1:binary-search).
 
 

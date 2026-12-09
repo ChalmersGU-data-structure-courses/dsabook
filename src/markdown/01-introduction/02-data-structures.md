@@ -34,7 +34,7 @@ A small variation of the array is the *sorted array*.
 A sorted array is an array with an *ordering invariant*, such as an array of integers in increasing order.
 The invariant must be preserved throughout the lifetime of the sorted array
 (see @sec:analysis-1:invariants to learn more about invariants).
-Any operation that modifies the array must ensure it remains sorted
+Any operation that modifies the array must ensure it remains sorted.
 In return, every operation can assume that the array is sorted when it starts.
 The advantage of using a sorted array is that it can be searched efficiently,
 using *binary search* (see @sec:sorting-1:binary-search).
