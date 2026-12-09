@@ -43,11 +43,11 @@ This is the kind of question that can be answered by *algorithm analysis*.
 A key idea behind a *search index* is to organise the same collection in different ways depending on how we want to search it.
 Suppose you want to organise your music library so that you can search it by artist or by song title,
 and you want to be able to add and remove music from the library.
-If you store the songs in a list, both searching and modifiyng the library will be slow.
+If you store the songs in a list, both searching and modifying the library will be slow.
 Instead, you can create two separate indexes grouped by artist and by title.
 If you implement the search indexes as *search trees* (see [Chapter @sec:search-trees])
 or *hash tables* (see [Chapter @sec:hash-tables])
-you can both search, add and remove songs efficiently.
+you can search, add and remove songs efficiently.
 :::
 
 \vspace{-1ex}
@@ -55,12 +55,12 @@ you can both search, add and remove songs efficiently.
 ::: {.example #ex:travel-by-train}
 #### Example: Travel by train
 
-The railroad is expanding to the new cities!
-Engineers want to use as little material as possible when building the railroad, but still connect all cities.
+The railway is expanding to new cities!
+Engineers want to use as little material as possible when building the railway, but still connect all cities.
 After the railway is constructed, travellers want to find the fastest way of getting from
 city A to city B.
 Both these problems can be modelled as graph problems (see [Chapter @sec:graphs]), using a data structure where vertices (cities)
-are connected by edges (potential railroad tracks or train departures).
+are connected by edges (potential railway tracks or train departures).
 Specifically, finding the smallest rail network is a *minimum spanning tree* problem (see @sec:graphs:MSTs)
 and travel planning is a *shortest path* problem (see @sec:graphs:shortest-path).
 :::
@@ -78,6 +78,6 @@ To simulate the progression of this system, we can use a *priority queue* (see [
 to store future collisions, and efficiently access them in the order they occur.
 When we calculate the outcome of a collision, we add new future collisions to the
 priority queue.
-This generalises into any system with timed events where there is a main loop that
+This generalises to any system with timed events where there is a main loop that
 repeatedly finds the next event and executes it, possibly spawning new future events.
 :::

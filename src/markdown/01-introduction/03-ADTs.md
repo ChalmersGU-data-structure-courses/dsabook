@@ -6,7 +6,7 @@ This is done by specifying what operations can be performed on it, and how these
 Note that an ADT does not dictate *how* the operations should be implemented --
 this is the duty of a data structure, and multiple data structures are often possible.
 By hiding the implementation details from the user, it is possible to change the underlying representation
-without changing the API of the abstract data type.
+without changing the interface of the abstract data type.
 Using abstraction to handle complexity is a core principle throughout computer science.
 
 In a wide sense, any kind of software interface can be called an ADT.
@@ -35,30 +35,30 @@ Can they be used to implement our example ADT, and if so, which one is the best?
 Can all three operations be implemented, and how efficient can they be made?
 
 `get(seq,i)`
-:   Both arrays and sorted arrays can implement this efficiently, it is simply array indexing.
+:   Both arrays and sorted arrays can implement this efficiently; it is simply array indexing.
 
 `set(seq,i,x)`
-:   A normal array can implement setting a position, it is a normal assignment.
+:   A normal array can implement setting a position; it is a normal assignment.
     But the operation does not make sense for a sorted array:
     Assume that we call `set(seq,0,4)` on the sorted array $[1,2,3]$ -- what should the result be?
     Changing the first element into a $4$ will break the ordering invariant, because $4>2$.
-    But if we sort the array to $[2,3,4]$, it does not comply with the description of the operations.
-    After running `set(a,0,4)` we would expect `get(a,0)` to return $4$,
+    But if we sort the array to $[2,3,4]$, it does not comply with the description of the operation.
+    After running `set(seq,0,4)` we would expect `get(seq,0)` to return $4$,
     but after sorting it will return $2$ instead.
 
 `search(seq,x)`
 :   This operation can be implemented on both data structures.
     However, with a normal array we will have to use *linear search*
     (see @sec:sorting-1:linear-search), which is very slow.
-    A sorted array on the other hand will be several magnitudes faster,
+    A sorted array on the other hand will be orders of magnitudes faster,
     because we can use *binary search* (see @sec:sorting-1:binary-search).
 
 
 ### The core abstract data types
 
-Most abstract data types are some sort of *collections*, that is, structures that store elements.
+Most abstract data types are some sort of *collection*, that is, structures that store elements.
 We will discuss them in more detail in [Chapter @sec:ADTs],
-but the ADTs presented in this book can roughly be categorised in the following groups:
+but the ADTs presented in this book can roughly be categorised into the following groups:
 
 Sequences
 :   In a sequence the order between the elements matters, and the operations are sensitive to this order.
@@ -79,7 +79,7 @@ Sets
 Maps
 :   A map (also called a *dictionary*) is often implemented using the same data structures as sets,
     but it represents a function or a mapping from *keys* to *values*.
-    One can view a map as a very simple database, where you add, edit, remove values by searching for a key.
+    We can view a map as a very simple database, where we add, edit, remove values by searching for a key.
 
 Graphs
 :   Graphs are used to model relationships between elements,
