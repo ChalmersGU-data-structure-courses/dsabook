@@ -233,7 +233,7 @@ Equivalence     $f \sim g$           $\lim_{n\rightarrow\infty}\tfrac{f(n)}{g(n)
 Summary of the different asymptotic notations.
 </div>
 
-::: {.example #ex:compare-two-functions}
+::: {.example .nobreak #ex:compare-two-functions}
 #### Example: Comparing two functions
 
 Assume $f(n) = n^2$ and $g(n) = 10^9n\log(n)$, how can we classify $f$ in terms of $g$?
