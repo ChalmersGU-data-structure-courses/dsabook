@@ -69,8 +69,6 @@ This time the middle cell contains 36 which is exactly what we search for, and w
 
 `\noindent`{=latex}
 Note that we only had to look at 3 cells in the array until we found what we searched for.
-The algorithm is presented in full in [](#alg:binary-search),
-using both an abstract text description and more concrete pseudocode.
 
 ::: {.algorithm #alg:binary-search}
 #### Algorithm: Binary search
@@ -85,12 +83,15 @@ Then repeat until *key* has been found, or the interval is empty:
    depending on if the key is greater or smaller than it.
 <!-- 3. Exclude the middle element and all elements either before or after it,
    depending on if the key is greater or smaller than the middle element. -->
+:::
 
 If the interval ends up empty, the key is not in the array.
 When implementing the algorithm as pseudocode,
 the important thing is to represent the interval as two array indices, `start` and `end`:
 
-```pseudo
+::: {.implementation #impl:binary-search}
+#### Implementation: Binary search
+
     function binarySearch(arr, key):
         start = 0; end = arr.size-1      // The initial interval is the whole array
         while start <= end:                // Continue until the interval is empty:
@@ -99,7 +100,7 @@ the important thing is to represent the interval as two array indices, `start` a
             if key > arr[mid]: start = mid+1  // The key may be in the upper half
             if key = arr[mid]: return mid     // We found the key!
         return null                        // The key is not in the array
-```
+
 :::
 
 An important technical detail here is that we must use *integer division* when calculating the middle index.
