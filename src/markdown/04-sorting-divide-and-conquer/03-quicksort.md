@@ -31,15 +31,16 @@ In Quicksort, this is solved by selecting a *pivot element*. The idea is to some
 select an element, and use that to partition the array:
 everything smaller than the pivot goes in the first part, and everything greater goes in the second.
 Elements that are equal to the array can go in either half.
-This illustration shows an array segment, and an example of how it can look
-after partitioning using the pivot element $4$:
+This illustration shows how an example array segment can look like,
+before and after partitioning using the pivot element $4$:
 
 `\noindent`{=latex}
 ![](images/4.3-partition-overview.svg)
 
 `\noindent`{=latex}
-Note how after partitioning, if we sort the smaller and larger elements separately,
-the whole array segment ends up sorted. A few observations:
+Notice that after partitioning, we can sort the smaller and larger elements separately,
+and the whole array segment will end up sorted.
+Here are a few observations:
 
 * Neither part is sorted after partitioning, we have only made
   the array "more sorted" by putting small elements first and large elements last.
@@ -56,8 +57,7 @@ the whole array segment ends up sorted. A few observations:
 
 In the next section, we look at an algorithm for
 partitioning, and a few ways of selecting a good pivot.
-However, we can already formulate an implementation of Quicksort that abstracts
-these details away, see [](#alg:quicksort).
+However, we can already formulate an implementation of Quicksort that abstracts these details away:
 
 ::: {.algorithm #alg:quicksort}
 #### Algorithm: Quicksort

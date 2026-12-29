@@ -45,8 +45,6 @@ There will be two base cases, where we do not continue recursing:
 
 If the search key is smaller or larger than the middle element, we call ourselves with an updated interval.
 Here is pseudocode for recursive binary search.
-Note that we have to give the interval as arguments to the function,
-and our first call must be `binarySearch(arr,key,0,arr.size-1)`.
 
 ```pseudo
 function binarySearch(arr, key, start, end):
@@ -56,6 +54,9 @@ function binarySearch(arr, key, start, end):
     if key < arr[mid]: return binarySearch(arr, key, start, mid-1)
     if key > arr[mid]: return binarySearch(arr, key, mid+1, end)
 ```
+
+Note that we have to give the interval as arguments to the function,
+and our first call must be `binarySearch(arr,key,0,arr.size-1)`.
 :::
 
 
@@ -71,24 +72,24 @@ so they are the perfect use case for recursion.
 An example of a recursive algorithm that is *not* divide-and-conquer is recursive binary search:
 it divides the problem into *one* smaller problem, not two.
 
-The general idea of divide-and-conquer ([](#alg:divide-and-conquer)) is easy to formulate:
+The general idea of divide-and-conquer is easy to formulate:
 to solve a problem $p$, we first divide $p$ into several subproblems of similar size,
 then solve each subproblem, and finally combine their solutions into the solution of $p$.
 Note that the final step, to combine the solutions, is as important as dividing the problem.
-
-There are many standard examples of divide-and-conquer algorithms:
-multiplication of large numbers, matrix multiplication,
-geometric algorithms, syntactic parsing, calculating Fourier transforms, and of course, sorting.
 
 ::: {.algorithm #alg:divide-and-conquer}
 #### Divide and conquer
 To solve a problem $p$ using divide-and-conquer:
 
 1. If $p$ is small enough, solve it directly (the base case).
-2. Otherwise, divide $p$ into several smaller problems $p_1$, ..., $p_k$, of similar size,
-3. solve each of $p_1$, ..., $p_k$, giving the solutions $s_1$, ..., $s_k$,
-4. and finally combine the solutions $s_1$, ..., $s_k$ into the solution of $p$.
+2. Otherwise, divide $p$ into several smaller problems $p_1$, ..., $p_k$, of similar size.
+3. Solve each of $p_1$, ..., $p_k$, giving the solutions $s_1$, ..., $s_k$.
+4. Finally, combine the solutions $s_1$, ..., $s_k$ into the solution of $p$.
 :::
+
+There are many standard examples of divide-and-conquer algorithms:
+multiplication of large numbers, matrix multiplication,
+geometric algorithms, syntactic parsing, calculating Fourier transforms, and of course, sorting.
 
 #### Divide-and-conquer sorting
 

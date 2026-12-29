@@ -18,17 +18,6 @@ just create two new arrays of half the size and copy over the elements.
 The merge step is more complicated because it must return a sorted list;
 it will be covered in the next section.
 
-Unlike our other sorting algorithms, Mergesort is not in-place --
-it makes a sorted copy of the array instead of swapping elements around.
-The main reason is that it is very difficult to implement efficient in-place merging.
-Splitting, on the other hand, is really easy to do in-place:
-we can use indices to define the interval to be sorted recursively,
-just as we do in Binary search (see @sec:sorting-1:binary-search).
-But even if we split in-place, we still have to merge into a separate array.
-
-The high-level algorithm is defined in [](#alg:mergesort),
-omitting the details of how splitting and merging are performed.
-
 ::: {.algorithm #alg:mergesort}
 #### Algorithm: Mergesort
 To sort an array using Mergesort:
@@ -39,7 +28,13 @@ To sort an array using Mergesort:
 4. Merge the two sorted halves into the final sorted array.
 :::
 
-The pseudocode for Mergesort can look like this:
+Unlike our other sorting algorithms, Mergesort is not in-place --
+it makes a sorted copy of the array instead of swapping elements around.
+The main reason is that it is very difficult to implement efficient in-place merging.
+Splitting, on the other hand, is really easy to do in-place:
+we can use indices to define the interval to be sorted recursively,
+just as we do in Binary search (see @sec:sorting-1:binary-search).
+But even if we split in-place, we still have to merge into a separate array.
 
 ::: {.implementation #impl:mergesort}
 #### Implementation: Mergesort
@@ -74,7 +69,6 @@ To accomplish this we use two indices pointing to the next unmerged element in e
 and a third index pointing to the next empty cell in the result array.
 In each iteration we compare the next elements in the input arrays,
 and copy the smallest one to the result, then we increase the corresponding index pointers.
-The process is described in [](#alg:mergesort-merge).
 
 ::: {.algorithm #alg:mergesort-merge}
 #### Algorithm: Merge

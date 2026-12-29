@@ -17,17 +17,17 @@ what should happen with the pivot?
 We know that in the end it must be in between the two partitions,
 but the problem is that we don't know exactly how big the partitions will be
 -- and therefore we cannot know in advance where to put the pivot.
-The standard solution is to first move the pivot out of the way
--- then partition the rest of the array, and afterwards put it back in.
+The standard solution is to first move the pivot out of the way,
+then partition the rest of the array, and afterwards put it back in.
 One good place to put it is at the beginning,
 so the first thing we do is to swap it there before partitioning the rest of the array.
 After the partitioning is finished and the pointers have passed each other,
 the upper pointer will point to the last element in the lower part.
 This is the final position of the pivot, so we can swap it into place.
-The procedure is described in more detail in [](#alg:partition).
 
 #### Partitioning example
-Here is a step-by-step example of partitioning.
+Before formalising the algorithm,
+we show a step-by-step example of partitioning a 9-element array segment.
 
 1.  First we select a pivot element:
 
@@ -64,16 +64,11 @@ Here is a step-by-step example of partitioning.
 
 Note that the partitioning is done completely in-place;
 this is different from Mergesort where we need to allocate space for a temporary array.
-After the partitioning is finished we know the following:
-
--   The pivot is in its final position in the sorted array, so it will never have to be touched again.
--   The left part is not sorted, but all the elements smaller than the pivot are present.
-    This means that we can recursively sort the left part.
--   The same for the right part.
+This means that the algorithm only takes two array indices *start* and *end* as input,
+specifying the array segment to partition.
 
 ::: {.algorithm #alg:partition}
 #### Algorithm: Quicksort partition
-
 To partition an array segment [*start*, *end*] around a pivot in initial position $p$:
 
 1.  Swap $p$ and *start*, to keep the pivot out of the way.
@@ -86,8 +81,17 @@ To partition an array segment [*start*, *end*] around a pivot in initial positio
     to be able to sort the two partitions recursively, so return the *upper* pointer.
 :::
 
-Here is pseudocode for the algorithm;
-note that we need to test that the pointers haven't passed each other before swapping them.
+After the partitioning is finished we know the following:
+
+-   The pivot is in its final position in the sorted array, so it will never have to be touched again.
+-   The left part is not sorted, but all the elements smaller than the pivot are present.
+    This means that we can recursively sort the left part.
+-   The same for the right part.
+
+There are many possible ways to implement this algorithm,
+for example, depending on if we allow `break` statements inside loops or not.
+Here is a simple implementation that is not using `break`;
+note that we constantly need to test that the pointers haven't passed each other.
 
 ::: {.implementation #impl:partition}
 #### Implementation: Quicksort partition

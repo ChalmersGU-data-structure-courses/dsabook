@@ -100,7 +100,7 @@ which will be destroyed directly when merge is finished.
 Mergesort is not in-place, so we cannot entirely get rid of the extra allocation,
 but a simple optimisation is to create one single temporary array before the very first recursive call,
 and reuse this array in all invocations of merge.
-The implementations in [](#alg:mergesort) and [](#alg:mergesort-merge) must be modified a little,
+[](#impl:mergesort) and [](#impl:mergesort-merge) must be modified a little,
 but this is left as an exercise for the reader.
 
 Bottom-up Mergesort is particularly easy to implement using a single temporary array.
@@ -141,9 +141,9 @@ Furthermore, the pivot is swapped with the *last* element, not the first.
         pivot = arr[start]             // Remember the pivot value, and
         lower = start                  // initialise the lower pointer.
         for upper in start .. end-1:   // Iterate the upper pointer over the interval.
-            if arr[upper] <= pivot:        // If the upper element is smaller than the pivot,
-                swap(arr, lower, upper)        // Swap the lower and upper elements,
-                lower += 1                     // and increase the lower pointer.
+            if arr[upper] <= pivot:      // If the upper element is smaller than the pivot,
+                swap(arr, lower, upper)    // Swap the lower and upper elements,
+                lower += 1                 // and increase the lower pointer.
         swap(arr, end, lower)          // Finally, swap the pivot into place, and
         return lower                   // return the new position of the pivot.
 
