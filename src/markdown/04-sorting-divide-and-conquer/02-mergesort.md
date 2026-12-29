@@ -37,17 +37,20 @@ To sort an array using Mergesort:
 2. Split the array into two halves of (roughly) equal size.
 3. Recursively sort each half.
 4. Merge the two sorted halves into the final sorted array.
+:::
 
 The pseudocode for Mergesort can look like this:
 
+::: {.implementation #impl:mergesort}
+#### Implementation: Mergesort
 ```pseudo
-    function mergeSort(arr):
-        if arr.size <= 1:            // Base case: Array has one or zero elements.
-            return a copy of arr
-        (in1, in2) = split(arr)      // Split the array in two equal-sized parts.
-        res1 = mergeSort(in1)        // Recursively sort the first half.
-        res2 = mergeSort(in2)        // Recursively sort the second half.
-        return merge(res1, res2)     // Merge the two sorted halves.
+function mergeSort(arr):
+    if arr.size <= 1:            // Base case: Array has one or zero elements.
+        return a copy of arr
+    (in1, in2) = split(arr)      // Split the array in two equal-sized parts.
+    res1 = mergeSort(in1)        // Recursively sort the first half.
+    res2 = mergeSort(in2)        // Recursively sort the second half.
+    return merge(res1, res2)     // Merge the two sorted halves.
 ```
 :::
 
@@ -82,23 +85,26 @@ repeat this process until all elements from both input arrays have been merged:
 2. Copy the smaller of the two to the next free position in the result array.
 3. When one of the input arrays runs out of unmerged elements,
 copy the remaining elements from the other array.
+:::
 
 There are many ways to implement this general algorithm.
 Here is one possibility, where we keep pointers to the first unmerged elements in each array:
 
+::: {.implementation #impl:mergesort-merge}
+#### Implementation: Merge
 ```pseudo
-   function merge(arrA, arrB):
-      result = new Array(arrA.size + arrB.size)
-      a = b = 0  // a (b) points to the next unmerged elements in arrA (arrB).
-      for i in 0 .. result.size-1:
-         // If we reach the end of arrB, or the arrA element is the smallest:
-         if b >= arrB.size or (a < arrA.size and arrA[a] <= arrB[b]):
+function merge(arrA, arrB):
+    result = new Array(arrA.size + arrB.size)
+    a = b = 0  // a and b point to the next unmerged elements in arrA and arrB.
+    for i in 0 .. result.size-1:
+        // If we reach the end of arrB, or the arrA element is the smallest:
+        if b >= arrB.size or (a < arrA.size and arrA[a] <= arrB[b]):
             result[i] = arrA[a]
             a += 1
-         else: // Otherwise we have reached the end of arrA, or the arrB element is the smallest:
+        else: // Otherwise we reach the end of arrA, or the arrB element is the smallest:
             result[i] = arrB[b]
             b += 1
-      return result
+    return result
 ```
 :::
 

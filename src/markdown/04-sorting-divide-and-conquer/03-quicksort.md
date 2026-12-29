@@ -66,23 +66,27 @@ To sort a segment of an array using Quicksort:
 3. Partition the segment in-place so that
 all elements smaller than the pivot are before the pivot, and all larger elements after.
 4. Recursively sort the small and large elements separately.
+::::
 
 Here is pseudocode of the algorithm, where the methods for deciding a pivot and partitioning the segment
 are described in more detail in the next sections:
 
+::: {.implementation #impl:quicksort}
+#### Implementation: Quicksort
 ```pseudo
-    function quickSort(arr, start, end):
-        if start >= end:                    // Base case: Interval length is ≤ 1.
-            return
-        p0 = findPivot(arr, start, end)     // Pick an initial pivot index.
-        p = partition(arr, start, end, p0)  // Partition, and update the pivot index.
-        quickSort(arr, start, p-1)          // Quicksort the lower partition.
-        quickSort(arr, p+1, end)            // Quicksort the upper partition.
+function quickSort(arr, start, end):
+    if start >= end:                    // Base case: Interval length is ≤ 1.
+        return
+    p0 = findPivot(arr, start, end)     // Pick an initial pivot index.
+    p = partition(arr, start, end, p0)  // Partition, and update the pivot index.
+    quickSort(arr, start, p-1)          // Quicksort the lower partition.
+    quickSort(arr, p+1, end)            // Quicksort the upper partition.
 ```
+:::
 
 Notice that after partitioning, the pivot element is in its final position, `arr`[$p$] --
 so the pivot position $p$ is not included in the recursive calls.
 In addition, after partitioning, all elements before $p$ are less than or equal to the pivot,
 and all elements after $p$ are greater or equal.
 If this condition is satisfied in every call, the function will correctly sort the array segment.
-:::
+

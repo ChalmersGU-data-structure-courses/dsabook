@@ -46,7 +46,7 @@ There will be two base cases, where we do not continue recursing:
 If the search key is smaller or larger than the middle element, we call ourselves with an updated interval.
 Here is pseudocode for recursive binary search.
 Note that we have to give the interval as arguments to the function,
-and our first call must be `binarySearch(arr, key, 0, arr.size-1)`.
+and our first call must be `binarySearch(arr,key,0,arr.size-1)`.
 
 ```pseudo
 function binarySearch(arr, key, start, end):

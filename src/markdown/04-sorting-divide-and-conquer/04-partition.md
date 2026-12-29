@@ -84,25 +84,28 @@ To partition an array segment [*start*, *end*] around a pivot in initial positio
 4.  Swap *upper* with *start* (which is where we put the pivot in step 1).
 5.  Finally, Quicksort needs to know the final position of the pivot
     to be able to sort the two partitions recursively, so return the *upper* pointer.
+:::
 
 Here is pseudocode for the algorithm;
 note that we need to test that the pointers haven't passed each other before swapping them.
 
+::: {.implementation #impl:partition}
+#### Implementation: Quicksort partition
 ```pseudo
-   function partition(arr, start, end, p) -> Int:
-      pivot = arr[p]
-      swap(arr, start, p)   // Swap the pivot out of the way.
-      lower = start+1; upper = end
-      while lower <= upper:
-         while lower <= upper and arr[lower] < pivot:
+function partition(arr, start, end, p) -> Int:
+    pivot = arr[p]
+    swap(arr, start, p)   // Swap the pivot out of the way.
+    lower = start+1; upper = end
+    while lower <= upper:
+        while lower <= upper and arr[lower] < pivot:
             lower += 1   // Move lower until there is a misplaced element.
-         while lower <= upper and arr[upper] > pivot:
+        while lower <= upper and arr[upper] > pivot:
             upper -= 1   // Move upper until there is a misplaced element.
-         if lower <= upper:
+        if lower <= upper:
             swap(arr, lower, upper)  // Swap the misplaced elements.
             lower += 1; upper -= 1
-      swap(arr, start, upper)  // Swap the pivot into its final position.
-      return upper
+    swap(arr, start, upper)  // Swap the pivot into its final position.
+    return upper
 ```
 :::
 
