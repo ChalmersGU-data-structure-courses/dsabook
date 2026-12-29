@@ -101,7 +101,7 @@ Mergesort is not in-place, so we cannot entirely get rid of the extra allocation
 but a simple optimisation is to create one single temporary array before the very first recursive call,
 and reuse this array in all invocations of merge.
 The implementations in [](#alg:mergesort) and [](#alg:mergesort-merge) must be modified a little,
-but this is left as an exerise for the reader.
+but this is left as an exercise for the reader.
 
 Bottom-up Mergesort is particularly easy to implement using a single temporary array.
 In each iteration we merge from one array into the other,
@@ -168,7 +168,7 @@ Assuming that we have such an algorithm, the final Quicksort algorithm can be de
 3.  Sort the interval *start...p*, and the interval *q...end*.
 
 Three-way partitioning is also called the *Dutch national flag problem*,
-and the most common algorithm for solving it is a modification the Lomuto partitioning scheme from above.
+and the most common algorithm for solving it is a modification of the Lomuto partitioning scheme from above.
 
 
 <!--

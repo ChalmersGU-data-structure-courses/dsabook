@@ -16,7 +16,7 @@ if it modifies the input array directly and does not build a new array for the s
 Usually one also requires that the algorithm does not allocate too much extra space while operating.
 
 Selection sort and Insertion sort are clearly in-place because they do not create any additional array,
-and they do not make any recursive calls and therefore the don't use up any additional memory.
+and they do not make any recursive calls and therefore they don't use up any additional memory.
 Mergesort on the other hand is *not* in-place,
 because when merging we have to allocate space for the temporary result array.
 
@@ -43,7 +43,7 @@ A similar argument holds for Mergesort:
 we just have to make sure to always select the element from the left array when merging two equal elements.
 Therefore, both Insertion sort and Mergesort are stable algorithms, if implemented correctly.
 
-However, neither Selection sort nor Quicksort are stable.
+However, neither Selection sort nor Quicksort is stable.
 The reason for this is that they can swap elements far away from each other,
 and this can disturb their internal order with an unlucky third element
 which is equal to one of the swapped elements.
@@ -53,7 +53,7 @@ which is equal to one of the swapped elements.
 Here is an example that shows why Selection sort is not stable.
 Assume that we want to sort the array $[c_1,b,c_2,a,c_3]$,
 where $c_1$, $c_2$ and $c_3$ compare equal to each other (but $a<b<c_i$).
-In the first iteration of Selection sort we find the smallest element ($a$), and swaps with the first ($c_1$).
+In the first iteration of Selection sort we find the smallest element ($a$), and swap it with the first ($c_1$).
 After this the array is $[a,b,c_2,c_1,c_3]$, which is already sorted (since $c_1=c_2=c_3$).
 And since the array is sorted, it will not change any further,
 so Selection sort changed the internal order between the three equal $c$ elements.
@@ -113,7 +113,7 @@ in terms of their required number of comparisons and swaps in the best and worst
 Time complexities for the sorting algorithms from [Chapter @sec:sorting-1] and [-@sec:sorting-2].
 </div>
 
-Notice that Selection sort uses the least number of swaps,
+Notice that Selection sort uses the fewest swaps,
 and Insertion sort has the fastest best-case complexity.
 But Mergesort has the best worst-case time complexity, and this is what counts when sorting large arrays.
 

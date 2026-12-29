@@ -6,7 +6,7 @@
 :::
 
 The problem of sorting an array is well suited for divide-and-conquer algorithms:
-Split the array into parts, sort each part, and combine the sorted parts.
+split the array into parts, sort each part, and combine the sorted parts.
 There are a few different ways in which to do the splitting and combining.
 
 The basic idea of *Mergesort* is to
@@ -45,7 +45,7 @@ The pseudocode for Mergesort can look like this:
 #### Implementation: Mergesort
 ```pseudo
 function mergeSort(arr):
-    if arr.size <= 1:            // Base case: Array has one or zero elements.
+    if arr.size <= 1:            // Base case: array has one or zero elements.
         return a copy of arr
     (in1, in2) = split(arr)      // Split the array in two equal-sized parts.
     res1 = mergeSort(in1)        // Recursively sort the first half.
@@ -143,7 +143,7 @@ The very first merge will be of [A] and [L],
 and this will be done *before* both [O,R,I] and [T,H,M,I,C] are split.
 After [A] and [L] are merged to [A,L], this will be merged with [G] into [A,L,G].
 Only then is [O,R,I] split, and
-the subarray [A,L,G,O,R,I] will be entirerly sorted, *before* the algorithm even splits up [T,H,M,I,C].
+the subarray [A,L,G,O,R,I] will be entirely sorted, *before* the algorithm even splits up [T,H,M,I,C].
 
 Also note how each split step corresponds to a merge step.
 For instance, since one of the splits results in [A,L,G], one of the merges has to result in [A,G,L].

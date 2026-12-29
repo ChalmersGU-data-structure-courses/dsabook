@@ -64,7 +64,7 @@ function binarySearch(arr, key, start, end):
 Sometimes it is possible to divide a problem into *more than one* subproblem which we solve recursively,
 and this is the basis for *divide-and-conquer* algorithms.
 For divide-and-conquer to be an improvement of a "traditional" iterative solution,
-it is important that each step divides the problem into more than one subproblems,
+it is important that each step divides the problem into more than one subproblem,
 but also that each subproblem should be approximately the same size.
 Divide-and-conquer algorithms are usually very difficult to make iterative,
 so they are the perfect use case for recursion.
@@ -72,7 +72,7 @@ An example of a recursive algorithm that is *not* divide-and-conquer is recursiv
 it divides the problem into *one* smaller problem, not two.
 
 The general idea of divide-and-conquer ([](#alg:divide-and-conquer)) is easy to formulate:
-To solve a problem $p$, we first divide $p$ into several subproblems of similar size,
+to solve a problem $p$, we first divide $p$ into several subproblems of similar size,
 then solve each subproblem, and finally combine their solutions into the solution of $p$.
 Note that the final step, to combine the solutions, is as important as dividing the problem.
 
@@ -101,4 +101,4 @@ Most divide-and-conquer algorithms spend most of their time in one of the two ma
 Either they do the heavy work in the divide step (making combining trivial),
 or most work is in the combine step (making dividing easy).
 Mergesort is of the latter kind, where the main bulk of work goes into *merging* two sorted arrays.
-Quicksort, on the other hand, is divide-heavy and spends most of its time into *partitioning* the array.
+Quicksort, on the other hand, is divide-heavy and spends most of its time on *partitioning* the array.

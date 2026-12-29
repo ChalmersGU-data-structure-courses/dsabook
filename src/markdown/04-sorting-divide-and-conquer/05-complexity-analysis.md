@@ -31,7 +31,7 @@ Then each pair of these $2^{k-1}$ two-element arrays are merged into 4-element a
 <!-- Then each pair of these $2^{k-2}$ 4-element arrays are merged, and so on. -->
 In the end we merge two arrays of size $2^{k-1}$ into the final sorted array.
 
-Note that each of these levels contain exactly $n = 2^k$ elements -- the size of each level is the same!
+Note that each of these levels contains exactly $n = 2^k$ elements -- the size of each level is the same!
 So how does this relate to complexity?
 
 -   First we recall that merging is more expensive than splitting, so it is enough to only analyse the merging steps.
@@ -51,7 +51,7 @@ So we get the following final complexity in the size of the array:
 
 $$ O(k\cdot 2^k) = O(\log_2(n)\cdot n) = O(n\log(n)) $$
 
-This is way much faster than the algorithms from [Chapter @sec:sorting-1], which are all quadratic, $O(n^2)$.
+This is much faster than the algorithms from [Chapter @sec:sorting-1], which are all quadratic, $O(n^2)$.
 In fact, $O(n\log(n))$ is in practice almost linear, because the logarithm grows so much slower than any polynomial function.
 
 ::: dsvis
@@ -150,12 +150,12 @@ which is the one that always partitions the array into equal-sized parts.
     This requires $O(n)$ amount of work.
 <!-- -   For each of the four partitions, the pivot breaks it into halves of size $n/8$ each.
     This requires $O(n)$ amount of work. -->
--   And so on until the last level, where we end up in $n$ partitions each of size $1$.
+-   And so on until the last level, where we end up with $n$ partitions each of size $1$.
     This requires $O(n)$ amount of work.
 
 Note that this is exactly the same reasoning as for Mergesort.
 Thus, for each level, all partition steps for that level do a total of $O(n)$ work.
-And if we always can find the perfect pivot, there will be only $\log_2(n)$ levels.
+And if we can always find the perfect pivot, there will be only $\log_2(n)$ levels.
 So the best-case running time of Quicksort is $O(n \log(n))$.
 
 ::: dsvis
@@ -176,12 +176,12 @@ As we already discussed in @sec:analysis-1:complexity-cases,
 the average case is extremely difficult to reason about,
 because real-world data does not usually have an even distribution.
 
-For Quicksort it is possible to show that the number of "bad" cases are quickly outnumbered
-by the number of "good" cases, when the array size grows.
+For Quicksort it is possible to show that the "bad" cases are quickly outnumbered
+by the "good" cases, when the array size grows.
 This means that for *well-behaved* input, the average-case complexity of Quicksort
 is very likely to be closer to the best case than the worst case.
 In fact, if we select a *random pivot* in every step,
-then we can prove that the *expected* worst-case complexity is linearithimc, $O(n\log(n))$.
+then we can prove that the *expected* worst-case complexity is linearithmic, $O(n\log(n))$.
 
 ::: dsvis
 #### Inferring the complexity with a random pivot
