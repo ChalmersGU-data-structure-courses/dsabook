@@ -79,7 +79,7 @@ So conceptually, we can view Insertion sort as a corner case of Mergesort, where
 
 #### Selection sort as a variant of Quicksort
 
-What happens if we are extremely unlucky (or stupid) with the pivot selection in Quicksort?
+What happens if we are extremely unlucky (or careless) with the pivot selection in Quicksort?
 Let us say that we always select the smallest possible element as pivot.
 This means that the lower partition will always be empty,
 and the upper partition will decrease by one in each step.
@@ -110,7 +110,7 @@ in terms of their required number of comparisons and swaps in the best and worst
 | Quicksort         | $O(n\log(n))$ | $O(n^2)$      | $O(n\log(n))$ | $O(n^2)$      |
 +-------------------+---------------+---------------+---------------+---------------+
 
-Time complexities for the sorting algorithms from [Chapter @sec:sorting-1] and [-@sec:sorting-2].
+Time complexities for the sorting algorithms from [Chapters @sec:sorting-1] and [-@sec:sorting-2].
 </div>
 
 Notice that Selection sort uses the fewest swaps,

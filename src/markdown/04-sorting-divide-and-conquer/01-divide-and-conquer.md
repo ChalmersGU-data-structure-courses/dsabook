@@ -27,7 +27,7 @@ One way to think about it is as "delegation":
 if you want to solve a problem that is too big for you to handle,
 you can divide it into smaller problems, and then delegate each of these problems to a friend --
 you don't have to know how the friend solves their problem, as long as they return a solution back to you.
-The main difference from this analogy, is that a recursive algorithm delegates the subproblem *to itself* and not to some friend.
+The main difference from this analogy is that a recursive algorithm delegates the subproblem *to itself* and not to some friend.
 
 ::: {.example #ex:recursive-binsearch}
 #### Example: Recursive binary search
@@ -64,7 +64,7 @@ and our first call must be `binarySearch(arr,key,0,arr.size-1)`.
 
 Sometimes it is possible to divide a problem into *more than one* subproblem which we solve recursively,
 and this is the basis for *divide-and-conquer* algorithms.
-For divide-and-conquer to be an improvement of a "traditional" iterative solution,
+For divide-and-conquer to be an improvement on a "traditional" iterative solution,
 it is important that each step divides the problem into more than one subproblem,
 but also that each subproblem should be approximately the same size.
 Divide-and-conquer algorithms are usually very difficult to make iterative,
@@ -95,7 +95,7 @@ geometric algorithms, syntactic parsing, calculating Fourier transforms, and of 
 
 In this chapter we will see how divide-and-conquer can be used to derive two efficient sorting algorithms, Mergesort and Quicksort.
 Both Mergesort and Quicksort split the array into two sub-arrays, which can be sorted independently of each other.
-The key point to making the algorithms efficient is that the sub-arrays must be (approximately) the same size,
+The key to making the algorithms efficient is that the sub-arrays must be (approximately) the same size,
 so that the problem sizes are (approximately) halved in each recursive call.
 
 Most divide-and-conquer algorithms spend most of their time in one of the two main steps.

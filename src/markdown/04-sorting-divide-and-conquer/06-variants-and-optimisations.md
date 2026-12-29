@@ -14,7 +14,7 @@ of the basic Mergesort and Quicksort algorithms.
 
 Mergesort and Quicksort are much faster than Insertion and Selection sort for large arrays because of the better complexity.
 But when the arrays are small (perhaps fewer than 50 elements), the "slower" algorithms are actually faster.
-The reason for this is that Mergesort and Quicksort are more complex which leads to larger constant factors.
+The reason for this is that Mergesort and Quicksort are more complex, which leads to larger constant factors.
 
 This fact, that there are algorithms that are faster on small arrays, can be used for a very simple optimisation.
 Whenever the size of the array interval is small enough,
@@ -29,7 +29,7 @@ but on modern machines the answer is probably somewhere between 10 and 100.
 
 ### Bottom-up Mergesort {#sorting-2:bottomup-mergesort}
 
-Mergesort starts by cutting up the array in smaller and smaller slices,
+Mergesort starts by cutting up the array into smaller and smaller slices,
 and it has to split all the way down to a bunch of singleton arrays before it can start merging them.
 This can be seen in the left part of @fig:mergesort-split-merge`\parpageref{}`{=latex}, which shows all the splitting steps.
 Is all this recursive splitting really necessary?
@@ -38,18 +38,18 @@ There is a version of Mergesort that short-circuits the splitting
 by dividing the whole array into singleton arrays already from the start.
 Then it does one pass over this whole array of arrays and merges each pair of singletons into two-element arrays.
 And then each pair of two-element arrays into four-element arrays, and so on until we have merged the whole array.
-The structure is exactly as the figure earlier showing the merging steps.
+The structure is exactly like the merging steps in @fig:mergesort-split-merge.
 This variant is called *bottom-up Mergesort* (as opposed to the original top-down Mergesort).
 Bottom-up Mergesort can be implemented without recursion,
 where every level instead becomes an iteration in an outer loop.
-But just as the top-down variant it still needs to allocate additional space for the merging.
+But just like the top-down variant it still needs to allocate additional space for the merging.
 
 
 #### Run-based Mergesort
 
 If we implement bottom-up Mergesort we can be even smarter.
 Instead of splitting the array into the smallest possible parts (that is, singleton arrays),
-we can make use of the "natural order" that's already in the array.
+we can make use of the "natural order" that is already in the array.
 Even an array which is very random contains sorted subarrays.
 For example, assume we want to sort the following array:
 
@@ -61,12 +61,12 @@ $$ [3, 88], \; [65], \; [34, 42, 67], \; [7, 65, 99], \; [8] $$
 
 Now we can continue merging smaller arrays into larger.
 This version is called *run-based Mergesort*, and it is one of the most efficient sorting algorithms.
-For example, it is what Python uses as its standard sorting algorithm.
+For example, Python uses a variant called *Powersort* as its standard sorting algorithm.
 
 <!-- There is a lot more that can be said about run-based Mergesort. -->
 One thing that has a big effect on the runtime is in which order we choose to merge the runs
 -- we want the runs to be as equal as possible in size.
-But we do not discuss different strategies for doing that, it is out of scope for this introductory book.
+But we do not discuss different strategies for doing that, since it is out of scope for this introductory book.
 
 <!-- Not included, because we don't have space for explaining why it works to use a queue:
     function runbasedMergesort(list):
@@ -84,7 +84,7 @@ But we do not discuss different strategies for doing that, it is out of scope fo
 
 :::: online
 There are many different strategies to do this,
-and the following blog post gives a good introduction if you are interested:
+and the following paper gives a good introduction if you are interested:
 
 > https://www.wild-inter.net/publications/munro-wild-2018
 ::::
@@ -117,7 +117,7 @@ Now we turn our focus to Quicksort, to discuss some variants and things we can d
 
 As explained in @sec:sorting-2:quicksort-complexity, if we use a random pivot we get a good asymptotic behaviour,
 because the expected worst-case complexity will be $O(n\log(n))$.
-One alternative to using a random pivot is to *shuffle* the array before sorting, that is, rearranging it in random order.
+One alternative to using a random pivot is to *shuffle* the array before sorting, that is, to rearrange it in random order.
 This only has to be done once before Quicksort begins, not in every recursive call.
 The main advantage is that then we can safely use the simplest pivot selection strategy, take-first (see @sec:sorting-2:pivot-selection).
 <!-- And if we use the take-first pivot strategy we do not have to swap the pivot with the first element at the start of every partitioning.
@@ -136,16 +136,18 @@ The invariant is that elements between the start of the interval and *lower* are
 and elements between *lower* and *upper* are larger or equal.
 Furthermore, the pivot is swapped with the *last* element, not the first.
 
-    function partition(arr, start, end, p) -> Int:
-        swap(arr, p, end)              // Swap the pivot with the last element.
-        pivot = arr[start]             // Remember the pivot value, and
-        lower = start                  // initialise the lower pointer.
-        for upper in start .. end-1:   // Iterate the upper pointer over the interval.
-            if arr[upper] <= pivot:      // If the upper element is smaller than the pivot,
-                swap(arr, lower, upper)    // Swap the lower and upper elements,
-                lower += 1                 // and increase the lower pointer.
-        swap(arr, end, lower)          // Finally, swap the pivot into place, and
-        return lower                   // return the new position of the pivot.
+```pseudo
+function partition(arr, start, end, p) -> Int:
+    swap(arr, p, end)              // Swap the pivot with the last element.
+    pivot = arr[end]               // Remember the pivot value, and
+    lower = start                  // initialise the lower pointer.
+    for upper in start .. end-1:   // Iterate the upper pointer over the interval.
+        if arr[upper] <= pivot:      // If the upper element is smaller than the pivot,
+            swap(arr, lower, upper)    // Swap the lower and upper elements,
+            lower += 1                 // and increase the lower pointer.
+    swap(arr, end, lower)          // Finally, swap the pivot into place, and
+    return lower                   // return the new position of the pivot.
+```
 
 Lomuto's partitioning scheme makes for a very simple and intuitive implementation,
 but it is slightly less efficient than Hoare's, because it makes more swaps.

@@ -5,8 +5,8 @@
 - Prio 1: can we make the text shorter without losing the argumentation?
 :::
 
-Recall from @sec:sorting-1:performance-analysis that Selection and Insertion sort are quadratic, $O(n^2)$,
-because they use two nested `for`-loops, each of them linear in $n$.
+Recall from @sec:sorting-1:performance-analysis that Selection and Insertion sort are quadratic in the worst case, $O(n^2)$,
+because they use two nested loops, each of them linear in $n$.
 But how efficient are Mergesort and Quicksort -- are they substantially faster than the other algorithms?
 
 ### Mergesort complexity {#sorting-2:mergesort-complexity}
@@ -115,7 +115,7 @@ that is, when one partition becomes empty, and the other contains $n{-}1$ elemen
 Thus, the total amount of work is determined by the summation:
 
 $$
-\sum_{i=1}^{n} i = \tfrac{1}{2} n (n-1) \; \in \; O(n^2)
+\sum_{i=1}^{n{-}1} i = \tfrac{1}{2} n (n-1) \; \in \; O(n^2)
 $$
 
 ::: dsvis

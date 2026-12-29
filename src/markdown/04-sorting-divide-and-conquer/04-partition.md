@@ -1,10 +1,6 @@
 
 ## Quicksort partitioning {#sorting-2:partitioning}
 
-::: TODO
-- Prio 1: update figures to reflect variable names (lower, upper)
-:::
-
 The usual way to partition an array for Quicksort is to create two pointers that
 start at both ends of the interval and then move towards each other.
 Whenever they encounter two elements that are in the wrong partition, they swap places.
@@ -34,13 +30,13 @@ we show a step-by-step example of partitioning a 9-element array segment.
     `\noindent`{=latex}
     ![](images/4.3-partition-1.svg)
 
-2.  Swap the pivot with the first element, and initialise the *lower* and *upper* pointers:
+2.  Swap the pivot with the first element, and initialise *lower* and *upper*:
 
     `\noindent`{=latex}
     ![](images/4.3-partition-2.svg)
 
 
-3.  Partition the rest of the array. Move the pointers towards each other:
+3.  Partition the rest of the array. Move *lower* and *upper* towards each other:
 
     `\noindent`{=latex}
     ![](images/4.3-partition-3.svg)
@@ -52,7 +48,7 @@ we show a step-by-step example of partitioning a 9-element array segment.
     `\noindent`{=latex}
     ![](images/4.3-partition-4.svg)
 
-4.  Finally, swap the pivot with the element at the *upper* pointer:
+4.  Finally, swap the pivot with the element at the *upper* position:
 
     `\noindent`{=latex}
     ![](images/4.3-partition-5.svg)
@@ -175,11 +171,11 @@ in which case Quicksort ends up taking quadratic time.
 The best is to select the *median* value (that is, not the average and not the middle value).
 This will make the two partitions the same size and we will get the best performance.
 In this case the complexity analysis is exactly the same as for Mergesort,
-because each recursive step divides the interval in two halves.
+because each recursive step divides the interval into two halves.
 Therefore Quicksort is linearithmic, $O(n \log(n))$, ***but only if*** we always select a good pivot.
 
-However, it is difficult to find the median efficiently
--- we do not want to scan the whole array before we start partitioning, because this takes time.
+However, finding the median is itself a non-trivial problem --
+there are linear-time algorithms but they are too slow in practice.
 Instead we have to use some approximation.
 
 #### First or last element
@@ -205,7 +201,8 @@ so in practice, we have to use more sophisticated strategies.
 
 Even better is to look at a sample of the elements and pick the median of those.
 By far the most common is to take the median of the first, middle and last elements.
-This strategy is called *median-of-three*.
+This strategy is called *median-of-three*;
+see [](#ex:median-of-three-analysis)`\parpageref{}`{=latex} for an implementation.
 
 For example, given the array $[3, 1, 4, 1, 5, 9, 2]$,
 we pick out the elements $3$ (first position), $1$ (middle position) and $2$ (last position).
@@ -222,7 +219,7 @@ However, whatever strategy we have for choosing the pivot there is a risk that w
 In other words, there are always arrays that will make the strategy select a bad pivot.
 This is usually not a problem if the data is "well-behaved"
 -- the pivot selected by the take-middle or median-of-three strategy will be close to optimal,
-and Quicksort will be as the name says, quick.
+and Quicksort will be, as the name says, quick.
 
 The problem arises as soon as you are not 100% certain where the data comes from.
 For example, if you implement a database that is connected to the internet, it can be exploited by a malicious hacker.
@@ -232,7 +229,7 @@ and then bombard your database with such inputs which will make your server slow
 
 #### Random pivot
 
-So, how can we find a good pivot that is secure to hackers?
+So, how can we find a good pivot that is secure against hackers?
 One simple approach is to select a *random* element from the interval.
 This makes it extremely improbable that we will always get poor partitionings.
 In fact, it is possible to prove that the *expected* worst-case complexity of

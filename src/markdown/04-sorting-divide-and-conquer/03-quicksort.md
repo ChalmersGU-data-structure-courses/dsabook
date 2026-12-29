@@ -16,7 +16,7 @@ Then Quicksort runs recursively on the two parts (just as Mergesort does), so th
 The final step of combining the two sorted parts is no effort at all:
 as long as the part with the small elements is before the part with the large elements, we are already done.
 A major advantage of Quicksort over Mergesort is that it is in-place --
-there is no need to allocate a lot of extra memory, elements are just shuffled around inside the original array.
+there is no need to allocate a lot of extra memory; elements are just shuffled around inside the original array.
 
 So a highly simplified summary of Quicksort is:
 put all small elements in the front of the array,
@@ -30,7 +30,7 @@ just by looking at the element itself.
 In Quicksort, this is solved by selecting a *pivot element*. The idea is to somehow
 select an element, and use that to partition the array:
 everything smaller than the pivot goes in the first part, and everything greater goes in the second.
-Elements that are equal to the array can go in either half.
+Elements that are equal to the pivot can go in either half.
 This illustration shows how an example array segment can look like,
 before and after partitioning using the pivot element $4$:
 
@@ -42,7 +42,7 @@ Notice that after partitioning, we can sort the smaller and larger elements sepa
 and the whole array segment will end up sorted.
 Here are a few observations:
 
-* Neither part is sorted after partitioning, we have only made
+* Neither part is sorted after partitioning -- we have only made
   the array "more sorted" by putting small elements first and large elements last.
   The exact order inside the two parts may vary depending on technicalities of
   the partitioning.
@@ -55,7 +55,7 @@ Here are a few observations:
   The sizes of the two parts depend entirely on how we select the pivot element.
   The only situation where the parts are equally large is if the pivot is the median element.
 
-In the next section, we look at an algorithm for
+In the next two sections, we look at an algorithm for
 partitioning, and a few ways of selecting a good pivot.
 However, we can already formulate an implementation of Quicksort that abstracts these details away:
 
@@ -63,14 +63,14 @@ However, we can already formulate an implementation of Quicksort that abstracts 
 #### Algorithm: Quicksort
 To sort a segment of an array using Quicksort:
 
-1. Stop if the segment has zero or one elements, because it is already sorted.
+1. Stop if the segment has zero or one element, because it is already sorted.
 2. Select a pivot element.
 3. Partition the segment in-place so that
 all elements smaller than the pivot are before the pivot, and all larger elements after.
 4. Recursively sort the small and large elements separately.
 :::
 
-Here is pseudocode of the algorithm, where the methods for deciding a pivot and partitioning the segment
+Here is pseudocode for the algorithm, where the methods for deciding a pivot and partitioning the segment
 are described in more detail in the next sections:
 
 ::: {.implementation #impl:quicksort}

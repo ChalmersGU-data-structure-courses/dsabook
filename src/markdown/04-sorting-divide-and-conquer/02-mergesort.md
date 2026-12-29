@@ -15,14 +15,14 @@ recursively sort each half, and finally
 *merge* the two sorted halves.
 Splitting the array is straightforward --
 just create two new arrays of half the size and copy over the elements.
-The merge step is more complicated because it must return a sorted list;
+The merge step is more complicated because it must return a sorted array;
 it will be covered in the next section.
 
 ::: {.algorithm #alg:mergesort}
 #### Algorithm: Mergesort
 To sort an array using Mergesort:
 
-1. Stop if the array has zero or one elements, because it is already sorted.
+1. Stop if the array has zero or one element, because it is already sorted.
 2. Split the array into two halves of (roughly) equal size.
 3. Recursively sort each half.
 4. Merge the two sorted halves into the final sorted array.
@@ -42,7 +42,7 @@ But even if we split in-place, we still have to merge into a separate array.
 function mergeSort(arr):
     if arr.size <= 1:            // Base case: array has one or zero elements.
         return a copy of arr
-    (in1, in2) = split(arr)      // Split the array in two equal-sized parts.
+    (in1, in2) = split(arr)      // Split the array into two halves.
     res1 = mergeSort(in1)        // Recursively sort the first half.
     res2 = mergeSort(in2)        // Recursively sort the second half.
     return merge(res1, res2)     // Merge the two sorted halves.
@@ -68,7 +68,7 @@ The second element is decided in the same way, but ignoring the element we alrea
 To accomplish this we use two indices pointing to the next unmerged element in each input array,
 and a third index pointing to the next empty cell in the result array.
 In each iteration we compare the next elements in the input arrays,
-and copy the smallest one to the result, then we increase the corresponding index pointers.
+and copy the smaller one to the result, then we increase the corresponding index pointers.
 
 ::: {.algorithm #alg:mergesort-merge}
 #### Algorithm: Merge
@@ -91,11 +91,11 @@ function merge(arrA, arrB):
     result = new Array(arrA.size + arrB.size)
     a = b = 0  // a and b point to the next unmerged elements in arrA and arrB.
     for i in 0 .. result.size-1:
-        // If we reach the end of arrB, or the arrA element is the smallest:
+        // If we reach the end of arrB, or the arrA element is smaller:
         if b >= arrB.size or (a < arrA.size and arrA[a] <= arrB[b]):
             result[i] = arrA[a]
             a += 1
-        else: // Otherwise we reach the end of arrA, or the arrB element is the smallest:
+        else: // Otherwise we reach the end of arrA, or the arrB element is smaller:
             result[i] = arrB[b]
             b += 1
     return result
@@ -135,7 +135,7 @@ but in reality the steps are intertwined.
 To understand when splitting and merging are performed you need to understand how recursion works.
 The very first merge will be of [A] and [L],
 and this will be done *before* both [O,R,I] and [T,H,M,I,C] are split.
-After [A] and [L] are merged to [A,L], this will be merged with [G] into [A,L,G].
+After [A] and [L] are merged to [A,L], this will be merged with [G] into [A,G,L].
 Only then is [O,R,I] split, and
 the subarray [A,L,G,O,R,I] will be entirely sorted, *before* the algorithm even splits up [T,H,M,I,C].
 
