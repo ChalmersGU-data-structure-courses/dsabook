@@ -40,12 +40,12 @@ But even if we split in-place, we still have to merge into a separate array.
 #### Implementation: Mergesort
 ```pseudo
 function mergeSort(arr):
-    if arr.size <= 1:            // Base case: array has one or zero elements.
+    if arr.size ≤ 1:             // Base case: array has one or zero elements
         return a copy of arr
-    (in1, in2) = split(arr)      // Split the array into two halves.
-    res1 = mergeSort(in1)        // Recursively sort the first half.
-    res2 = mergeSort(in2)        // Recursively sort the second half.
-    return merge(res1, res2)     // Merge the two sorted halves.
+    (in1, in2) = split(arr)      // Split the array into two halves
+    res1 = mergeSort(in1)        // Recursively sort the first half
+    res2 = mergeSort(in2)        // Recursively sort the second half
+    return merge(res1, res2)     // Merge the two sorted halves
 ```
 :::
 
@@ -89,13 +89,13 @@ Here is one possibility, where we keep pointers to the first unmerged elements i
 ```pseudo
 function merge(arrA, arrB):
     result = new Array(arrA.size + arrB.size)
-    a = b = 0  // a and b point to the next unmerged elements in arrA and arrB.
+    a = 0; b = 0  // a and b point to the next unmerged elements in arrA and arrB
     for i in 0 .. result.size-1:
-        // If we reach the end of arrB, or the arrA element is smaller:
-        if b >= arrB.size or (a < arrA.size and arrA[a] <= arrB[b]):
+        if b ≥ arrB.size or (a < arrA.size and arrA[a] ≤ arrB[b]):
+            // If we reach the end of arrB, or the arrA element is smaller
             result[i] = arrA[a]
             a += 1
-        else: // Otherwise we reach the end of arrA, or the arrB element is smaller:
+        else: // Otherwise we reach the end of arrA, or the arrB element is smaller
             result[i] = arrB[b]
             b += 1
     return result

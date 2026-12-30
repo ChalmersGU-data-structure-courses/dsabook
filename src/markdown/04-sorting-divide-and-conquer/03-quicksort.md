@@ -77,12 +77,12 @@ are described in more detail in the next sections:
 #### Implementation: Quicksort
 ```pseudo
 function quickSort(arr, start, end):
-    if start >= end:                    // Base case: interval length is ≤ 1.
+    if start ≥ end:                     // Base case: interval length is ≤ 1
         return
-    p0 = findPivot(arr, start, end)     // Pick an initial pivot index.
-    p = partition(arr, start, end, p0)  // Partition, and update the pivot index.
-    quickSort(arr, start, p-1)          // Quicksort the lower partition.
-    quickSort(arr, p+1, end)            // Quicksort the upper partition.
+    p0 = findPivot(arr, start, end)     // Pick an initial pivot index
+    p = partition(arr, start, end, p0)  // Partition, and update the pivot index
+    quickSort(arr, start, p-1)          // Quicksort the lower partition
+    quickSort(arr, p+1, end)            // Quicksort the upper partition
 ```
 :::
 

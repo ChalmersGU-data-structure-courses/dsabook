@@ -132,15 +132,15 @@ Furthermore, the pivot is swapped with the *last* element, not the first.
 
 ```pseudo
 function partition(arr, start, end, p) -> Int:
-    swap(arr, p, end)              // Swap the pivot with the last element.
-    pivot = arr[end]               // Remember the pivot value, and
-    lower = start                  // initialise the lower pointer.
-    for upper in start .. end-1:   // Iterate the upper pointer over the interval.
-        if arr[upper] <= pivot:      // If the upper element is smaller than the pivot,
-            swap(arr, lower, upper)    // Swap the lower and upper elements,
-            lower += 1                 // and increase the lower pointer.
-    swap(arr, end, lower)          // Finally, swap the pivot into place, and
-    return lower                   // return the new position of the pivot.
+    swap(arr, p, end)              // Swap the pivot with the last element
+    pivot = arr[end]               // Remember the pivot value
+    lower = start                  // Initialise the lower pointer
+    for upper in start .. end-1:   // Iterate the upper pointer over the interval
+        if arr[upper] ≤ pivot:     // If the upper element is smaller than the pivot:
+            swap(arr, lower, upper)    // Swap the lower and upper elements
+            lower += 1                 // Increase the lower pointer
+    swap(arr, end, lower)          // Swap the pivot into place
+    return lower                   // Return the new position of the pivot
 ```
 
 Lomuto's partitioning scheme makes for a very simple and intuitive implementation,

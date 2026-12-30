@@ -94,17 +94,17 @@ note that we constantly need to test that the pointers haven't passed each other
 ```pseudo
 function partition(arr, start, end, p) -> Int:
     pivot = arr[p]
-    swap(arr, start, p)   // Swap the pivot out of the way.
+    swap(arr, start, p)   // Swap the pivot out of the way
     lower = start+1; upper = end
-    while lower <= upper:
-        while lower <= upper and arr[lower] < pivot:
-            lower += 1   // Move lower until there is a misplaced element.
-        while lower <= upper and arr[upper] > pivot:
-            upper -= 1   // Move upper until there is a misplaced element.
-        if lower <= upper:
-            swap(arr, lower, upper)  // Swap the misplaced elements.
+    while lower ≤ upper:
+        while lower ≤ upper and arr[lower] < pivot:
+            lower += 1   // Move lower until there is a misplaced element
+        while lower ≤ upper and arr[upper] > pivot:
+            upper -= 1   // Move upper until there is a misplaced element
+        if lower ≤ upper:
+            swap(arr, lower, upper)  // Swap the misplaced elements
             lower += 1; upper -= 1
-    swap(arr, start, upper)  // Swap the pivot into its final position.
+    swap(arr, start, upper)  // Swap the pivot into its final position
     return upper
 ```
 :::
