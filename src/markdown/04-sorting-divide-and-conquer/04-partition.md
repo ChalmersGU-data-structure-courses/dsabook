@@ -1,12 +1,12 @@
 
 ## Quicksort partitioning {#sorting-2:partitioning}
 
-The usual way to partition an array for Quicksort is to create two pointers that
+The usual way to partition an array for Quicksort is to have two indices that
 start at both ends of the interval and then move towards each other.
 Whenever they encounter two elements that are in the wrong partition, they swap places.
 Or in other words: when the *lower* element is larger than the pivot,
 and the *upper* element is smaller than the pivot, the two elements swap places.
-When the pointers pass each other, the array has been partitioned.
+When the indices pass each other, the array has been partitioned.
 
 There is one final detail we have to figure out before we have a complete algorithm:
 what should happen with the pivot?
@@ -17,8 +17,8 @@ The standard solution is to first move the pivot out of the way,
 then partition the rest of the array, and afterwards put it back in.
 One good place to put it is at the beginning,
 so the first thing we do is to swap it there before partitioning the rest of the array.
-After the partitioning is finished and the pointers have passed each other,
-the upper pointer will point to the last element in the lower part.
+After the partitioning is finished and the indices have passed each other,
+the upper index will point to the last element in the lower part.
 This is the final position of the pivot, so we can swap it into place.
 
 #### Partitioning example
@@ -68,13 +68,13 @@ specifying the array segment to partition.
 To partition an array segment [*start*, *end*] around a pivot in initial position $p$:
 
 1.  Swap $p$ and *start*, to keep the pivot out of the way.
-2.  Initialise the *lower* and *upper* pointers to *start*+1 and *end* respectively.
-3.  Repeat until the pointers have passed each other:
+2.  Initialise the *lower* and *upper* indices to *start*+1 and *end* respectively.
+3.  Repeat until the indices have passed each other:
     Move *lower* and *upper* towards each other;
     whenever the lower element is larger than the pivot, and the upper is smaller, swap them.
 4.  Swap *upper* with *start* (which is where we put the pivot in step 1).
 5.  Finally, Quicksort needs to know the final position of the pivot
-    to be able to sort the two partitions recursively, so return the *upper* pointer.
+    to be able to sort the two partitions recursively, so return the *upper* index.
 :::
 
 After the partitioning is finished we know the following:
@@ -87,7 +87,7 @@ After the partitioning is finished we know the following:
 There are many possible ways to implement this algorithm,
 for example, depending on if we allow `break` statements inside loops or not.
 Here is a simple implementation that is not using `break`;
-note that we constantly need to test that the pointers haven't passed each other.
+note that we constantly need to test that the indices haven't passed each other.
 
 ::: {.implementation #impl:partition}
 #### Implementation: Quicksort partition
@@ -150,7 +150,7 @@ Quicksort.
 
 In @sec:analysis-1:invariants we introduced invariants as a way of making algorithms precise and easier to reason about.
 This is very useful when implementing partitioning,
-because it can be difficult to understand the relation between the pointers *start*, *lower*, *upper*, and *end*.
+because it can be difficult to understand the relation between the indices *start*, *lower*, *upper*, and *end*.
 
 ::: {.invariant #inv:partition}
 #### Invariant: Quicksort partition

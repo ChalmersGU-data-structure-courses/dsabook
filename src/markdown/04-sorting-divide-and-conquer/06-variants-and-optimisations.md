@@ -124,8 +124,8 @@ The algorithm from @sec:sorting-2:partitioning is called *Hoare* partitioning;
 another common algorithm is *Lomuto* partitioning.^[
     The algorithms are named after the computer scientists C.A.R. Hoare and Nico Lomuto.
 ]
-Both use two pointers *lower* and *upper*,
-but in Lomuto's algorithm both pointers begin at the *start* of the interval and move in the same direction.
+Both use two indices *lower* and *upper*,
+but in Lomuto's algorithm both indices begin at the *start* of the interval and move in the same direction.
 The invariant is that elements between the start of the interval and *lower* are smaller than the pivot,
 and elements between *lower* and *upper* are larger or equal.
 Furthermore, the pivot is swapped with the *last* element, not the first.
@@ -134,11 +134,11 @@ Furthermore, the pivot is swapped with the *last* element, not the first.
 function partition(arr, start, end, p) -> Int:
     swap(arr, p, end)              // Swap the pivot with the last element
     pivot = arr[end]               // Remember the pivot value
-    lower = start                  // Initialise the lower pointer
-    for upper in start .. end-1:   // Iterate the upper pointer over the interval
+    lower = start                  // Initialise the lower index
+    for upper in start .. end-1:   // Iterate the upper index over the interval
         if arr[upper] ≤ pivot:     // If the upper element is smaller than the pivot:
             swap(arr, lower, upper)    // Swap the lower and upper elements
-            lower += 1                 // Increase the lower pointer
+            lower += 1                 // Increase the lower index
     swap(arr, end, lower)          // Swap the pivot into place
     return lower                   // Return the new position of the pivot
 ```

@@ -36,8 +36,8 @@ So how does this relate to complexity?
 
 -   First we recall that merging is more expensive than splitting, so it is enough to only analyse the merging steps.
 -   What is the complexity of merging two arrays of size $m$?
-    Note that in each iteration we increase one of the pointers,
-    so when both pointers have reached the end, we have executed $m+m$ iterations.
+    Note that in each iteration we increase one of the indices,
+    so when both indices have reached the end, we have executed $m+m$ iterations.
     So merging is linear, $O(m)$.
 -   In each level $r$ we merge $2^r$ arrays, each of size $2^{k-r}$.
     So the total complexity of merging one level is $O(2^r \cdot 2^{k-r})$,
@@ -79,7 +79,7 @@ Also note that not all levels are completely full with $n$ elements, but this do
 ### Quicksort complexity {#sorting-2:quicksort-complexity}
 
 To analyse Quicksort, we first analyse the function partitioning an interval of length $k$.
-The total cost of partitioning is constrained by how far the lower and upper pointers can move towards each other.
+The total cost of partitioning is constrained by how far the lower and upper indices can move towards each other.
 
 - In each iteration, the size of the interval, *upper*--*lower*, is decreased.
 - Therefore it will take at most $k$ steps until *upper* and *lower* meet.

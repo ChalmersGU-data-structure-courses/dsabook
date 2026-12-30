@@ -68,7 +68,7 @@ The second element is decided in the same way, but ignoring the element we alrea
 To accomplish this we use two indices pointing to the next unmerged element in each input array,
 and a third index pointing to the next empty cell in the result array.
 In each iteration we compare the next elements in the input arrays,
-and copy the smaller one to the result, then we increase the corresponding index pointers.
+and copy the smaller one to the result, then we increase the corresponding indices.
 
 ::: {.algorithm #alg:mergesort-merge}
 #### Algorithm: Merge
@@ -82,7 +82,7 @@ repeat this process until all elements from both input arrays have been merged:
 :::
 
 There are many ways to implement this general algorithm.
-Here is one possibility, where we keep pointers to the first unmerged elements in each array:
+Here is one possibility, where we keep indicies pointing to the first unmerged elements in each array:
 
 ::: {.implementation #impl:mergesort-merge}
 #### Implementation: Merge
