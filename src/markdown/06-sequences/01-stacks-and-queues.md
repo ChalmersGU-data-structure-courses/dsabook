@@ -37,8 +37,8 @@ but if we specify the semantics of the operations, the differences become appare
 The user of the data structure cannot influence *which* element to remove,
 but this is decided by the data structure:
 
-- a *stack* always removes the element that was most recently added
-- a *queue* removes the element that has been waiting the longest
+- A *stack* always removes the element that was most recently added.
+- A *queue* removes the element that has been waiting the longest.
 
 Note that the names of the operations do not really matter,
 they can have completely arbitrary names, but still be the same operation.
