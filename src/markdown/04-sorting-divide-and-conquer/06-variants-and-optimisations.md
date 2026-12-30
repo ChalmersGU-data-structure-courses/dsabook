@@ -1,16 +1,10 @@
 
 ## Variants and optimisations {#sorting-2:variants}
 
-::: TODO
-- Prio 1: new section with snippets copied from other places, rewrite text
-- Prio 1: we need an introduction text before 4.5.1
-- Prio 1: join the two texts about backoff sorting algorithm
-:::
-
 In this section we discuss various variants and optimisations
 of the basic Mergesort and Quicksort algorithms.
 
-### Using a backoff sorting algorithm {#sorting-2:backoff-algorithm}
+### Switching algorithm for small arrays {#sorting-2:backoff-algorithm}
 
 Mergesort and Quicksort are much faster than Insertion and Selection sort for large arrays because of the better complexity.
 But when the arrays are small (perhaps fewer than 50 elements), the "slower" algorithms are actually faster.
@@ -154,7 +148,7 @@ but it is slightly less efficient than Hoare's, because it makes more swaps.
 It also does not work well for arrays with many equal elements.
 
 
-#### Three-way quicksort
+#### Three-way Quicksort
 
 If the array contains many equal elements, there is a small optimisation we can do to the partitioning scheme.
 The Hoare algorithm in @sec:sorting-2:partitioning divides the array into one lower part, then the pivot, and finally the upper part.

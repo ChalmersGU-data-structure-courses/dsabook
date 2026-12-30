@@ -140,7 +140,7 @@ It does not take many good partitionings for Quicksort to work fairly well.
 In @sec:analysis-1:complexity-cases we argued why we usually are not interested in the best-case complexity,
 but Quicksort is an exception to this.
 It is interesting and useful to analyse the best-case complexity of Quicksort,
-because the best case is so much more common than the worst case (in normal circumstances).
+because cases close to the best case are so much more common than the worst case (under normal circumstances).
 The very best case occurs if we always select the best possible pivot,
 which is the one that always partitions the array into equal-sized parts.
 

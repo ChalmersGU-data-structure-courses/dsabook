@@ -9,7 +9,7 @@ In this chapter and [Chapter @sec:sorting-1]
 we discussed four different sorting algorithms in quite some detail.
 How do these algorithms compare to each other?
 
-### In-place-ness
+### In-place sorting
 
 We defined an *in-place* sorting algorithm already in @sec:sorting-1:in-place-sorting:
 if it modifies the input array directly and does not build a new array for the sorted result.

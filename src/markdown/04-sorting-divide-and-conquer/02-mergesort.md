@@ -78,7 +78,7 @@ repeat this process until all elements from both input arrays have been merged:
 1. Compare the first unmerged elements in the two input arrays.
 2. Copy the smaller of the two to the next free position in the result array.
 3. When one of the input arrays runs out of unmerged elements,
-copy the remaining elements from the other array.
+   copy the remaining elements from the other array.
 :::
 
 There are many ways to implement this general algorithm.

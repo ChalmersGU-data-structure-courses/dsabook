@@ -62,13 +62,13 @@ and our first call must be `binarySearch(arr,key,0,arr.size-1)`.
 
 ### Divide-and-conquer algorithms
 
-Sometimes it is possible to divide a problem into *more than one* subproblem which we solve recursively,
+Sometimes it is possible to divide a problem into *more than one* subproblem of the same kind,
 and this is the basis for *divide-and-conquer* algorithms.
+The main insight is that the subproblems can be solved in a similar manner as the main problem,
+so divide-and-conquer algorithms are a natural use case for recursion.
 For divide-and-conquer to be an improvement on a "traditional" iterative solution,
 it is important that each step divides the problem into more than one subproblem,
 but also that each subproblem should be approximately the same size.
-Divide-and-conquer algorithms are usually very difficult to make iterative,
-so they are the perfect use case for recursion.
 An example of a recursive algorithm that is *not* divide-and-conquer is recursive binary search:
 it divides the problem into *one* smaller problem, not two.
 
@@ -94,8 +94,8 @@ geometric algorithms, syntactic parsing, calculating Fourier transforms, and of 
 #### Divide-and-conquer sorting
 
 In this chapter we will see how divide-and-conquer can be used to derive two efficient sorting algorithms, Mergesort and Quicksort.
-Both Mergesort and Quicksort split the array into two sub-arrays, which can be sorted independently of each other.
-The key to making the algorithms efficient is that the sub-arrays must be (approximately) the same size,
+Both Mergesort and Quicksort split the array into two subarrays, which can be sorted independently of each other.
+The key to making the algorithms efficient is that the subarrays must be (approximately) the same size,
 so that the problem sizes are (approximately) halved in each recursive call.
 
 Most divide-and-conquer algorithms spend most of their time in one of the two main steps.
