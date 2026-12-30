@@ -63,15 +63,13 @@ This visualisation provides a running time analysis for Mergesort.
 
 #### Complexity for arbitrary array sizes
 
-In our analysis we assumed that we had exactly $n = 2^k$ elements, so what if the array size is not a power of two?
-Let us assume that the array has $n'$ elements, where $\tfrac{n}{2}<n'<n$.
-Since $n=2^k$ is a power of two, then $\tfrac{n}{2}=2^{k-1}$ is also a power of two.
-Our analysis above concluded that the complexity of sorting a size $n=2^k$ array is $O(n\log(n))$.
-Now, since $\tfrac{n}{2}=2^{k-1}$ is also a power of two, the same analysis gives the complexity
-of sorting a size $\tfrac{n}{2}$ array to be $O(\tfrac{n}{2}\log(\tfrac{n}{2}))$.
+In our analysis we assumed that we had exactly $n = 2^k$ elements.
+If the array is half the size, $\tfrac{n}{2}=2^{k-1}$, the same analysis gives the complexity $O(\tfrac{n}{2}\log(\tfrac{n}{2}))$.
 This can be simplified to $O(n\log(n))$, because we ignore constant factors inside big-$O$.
-And since sorting arrays of size $\tfrac{n}{2}$ and $n$ both have the same complexity,
-then that must be true for all $\tfrac{n}{2}<n'<n$.
+
+Therefore, arrays of size $\tfrac{n}{2}$ and $n$ both have the same complexity.
+And since sorting a larger array is never faster than sorting a smaller one,
+all sizes in-between, $\tfrac{n}{2}<n'<n$, must also have complexity $O(n\log(n))$.
 
 @Fig:mergesort-split-merge shows an example where we sort an array with $n=11$ elements.
 Note that the last level is $k=4$, and $2^{k-1}<11<2^k$.
