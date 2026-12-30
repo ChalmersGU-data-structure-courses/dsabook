@@ -9,7 +9,7 @@ In the last section we showed how to implement stacks and queues using linked li
 But we already have a built-in data structure which stores elements in some kind of order -- arrays.
 Can we use arrays to implement stacks and queues too?
 
-Yes, but there there is one big problem with using arrays -- they are always *fixed size*.
+Yes, but there is one big problem with using arrays -- they are always *fixed size*.
 So if we have an array of size 20 we can only have a stack or queue with at most 20 elements.
 This is a serious restriction, and in the next section we will show how to solve that, using *dynamic arrays*.
 But in this section we will simply assume that we have a fixed maximum number of elements.
@@ -24,7 +24,7 @@ Here we declare a stack with an internal capacity of $20$ elements:
         arr = new Array(20)   // Internal array containing the stack elements
         size = 0              // The size of the stack
 
-Note that $20$ is the internal *capacity* of the stack, it is not the current size.
+Note that $20$ is the internal *capacity* of the stack, not the current size.
 When the stack is created it should be empty, and therefore the initial stack size is $0$.
 
 An important design decision is which end of the array should represent the top of the stack.
@@ -43,7 +43,7 @@ Here we discuss where the top of the stack should be stored.
 A much better solution is to have the top be the *last element*,
 that is, the element at position $n{-}1$ (if $n$ is the size of the stack).
 Then we do not have to shift around a lot of elements,
-but instead we can move the stack pointer to the left or the right.
+we only need to modify the `size` variable and a single array cell to push or pop an element.
 @Fig:array-stack shows two ways of viewing the same array-based stack with four elements.
 
 ![
@@ -83,7 +83,7 @@ Here is a proficiency exercise about pushing to array-based stacks.
 #### Popping
 
 To pop an element from the stack we simply decrease the `size`.
-However, we also have to clear the cell that contain the old top value (by assigning it `null`).
+However, we also have to clear the cell that contains the old top value (by assigning it `null`).
 This is important, because otherwise the old value will still be referred to by the internal array,
 so the garbage collector cannot remove it.
 
@@ -126,13 +126,13 @@ We cannot use a simple conversion of the array-based stack if we want to impleme
 
 -   If we let the front of the queue be the same as the stack top
     -- that is, the last element in the array --
-    we can easily enqueue new elements by simply moving the front index.
+    we can easily dequeue elements by simply moving the front index.
     But then the back of the queue will be the first array element,
-    and to dequeue it we have to shift all the remaining array elements one step to the left.
-    Therefore dequeueing becomes linear, $O(n)$.
+    and to enqueue a new element we have to shift all the remaining array elements one step to the left.
+    Therefore enqueueing becomes linear, $O(n)$.
 
--   If we instead let the front be the first array element, dequeueing becomes easy.
-    But then we will instead have to shift all elements to be able to enqueue, again giving complexity $O(n)$.
+-   If we instead let the front be the first array element, enqueueing becomes easy.
+    But then we will instead have to shift all elements to be able to dequeue, again giving complexity $O(n)$.
 
 
 ::: dsvis
@@ -159,12 +159,12 @@ Array queue -- drifting.
 ```
 :::
 
-Note that both positions will only increase, they will never decrease.
+Note that both positions will only increase, never decrease.
 This causes the queue to *drift* within the array, and at some point `back` will hit the end of the array.
 We might get into a situation where the queue itself only occupies a few array cells, but the back is still at the very end.
 Consider, for example, what happens if we run `enqueue` directly followed by a `dequeue`, and we do this 20 times.
 The queue itself will never contain more than one element,
-but `back` is anyway pointing to the end of the array.
+but `back` is pointing to the end of the array.
 The next time we enqueue an element the program will crash,
 because we try to refer to an array cell that does not exist.
 
@@ -179,7 +179,7 @@ Array queue -- bad representation.
 
 This "drifting queue" problem can be solved by pretending that the array is *circular*,
 meaning that we can go from the last array cell directly to the first.
-If `front` position is somewhere in the middle of the array there is plenty of space at the beginning
+If the `front` position is somewhere in the middle of the array there is plenty of space at the beginning
 -- so we can "wrap around" `back` and let it start from the beginning.
 And when we have dequeued a lot of elements, `front` will reach the end of the array
 -- so we treat it in the same way and let it wrap around too.
@@ -191,7 +191,7 @@ When we want to enqueue a new element, it will be assigned to the empty cell aft
 
 ![
     Two possible ways of storing the same queue in an array with capacity 8.
-    The leftmost is what we get after enqueuing directly into a new empty queue, while
+    The leftmost is what we get after enqueueing directly into a new empty queue, while
     the version to the right can occur if we have enqueued and dequeued a lot of elements.
 ](images/6.3-array-queue.svg){#fig:array-queue}
 
@@ -204,7 +204,7 @@ Circular array queue.
 
 There remains one more subtle problem -- how can we distinguish between an empty and a full queue?
 Both when the queue is empty and when it is full, the `front` position is one larger than `back`.
-In other words: if `front` is `back+1`, is the queue empty or full?
+In other words: if `front` is `back+1` (modulo the capacity), is the queue empty or full?
 
 ::: dsvis
 Circular array queue -- empty.
@@ -213,10 +213,11 @@ Circular array queue -- empty.
 ```
 :::
 
-One possible solution is set `front` and `back` to some unused number (such as $-1$) whenever the queue becomes empty.
-This is a very nice solution that does not use any extra memory,
-but our choice is instead to keep an explicit count of the number of elements, in a variable `size`.
-The reason for this is because it will make the code more similar to our previous implementations.
+This can be solved by adding a count of the number of elements, in a variable `size`.
+Note that there is an invariant on the three variables `size`, `front` and `back`:
+It will always be the case that `back=front+size-1`.
+We could get rid of the `back` variable altogether, but we are going to keep it
+to keep the code similar to our previous implementations.
 
     datatype ArrayQueue:
         arr = new Array(20)  // Internal array containing the queue elements
@@ -229,9 +230,9 @@ The reason for this is because it will make the code more similar to our previou
 
 When enqueueing an element, we increase the `back` position (modulo the capacity of the internal array).
 
-    function enqueue(queue, x):
+    function enqueue(queue, value):
         queue.back += 1 (mod queue.arr.size)  // Circular increment
-        queue.arr[queue.back] = x
+        queue.arr[queue.back] = value
         queue.size += 1
 
 #### Dequeueing

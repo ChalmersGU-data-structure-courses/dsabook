@@ -10,11 +10,10 @@ We implemented them in two fundamentally different ways: as *linked lists* of no
   but doubling the capacity makes it rare enough that the average cost stays constant.
 - Neither implementation is always better: arrays make good use of the memory cache, while linked lists avoid empty cells but need a pointer in every node.
 - Dynamic arrays also allow efficient access to any position, but not efficient insertion or removal in the middle.
-  No general list data structure can make all of these operations efficient.
+  No general list data structure can make all of these operations constant time.
 
 Dynamic arrays are a supremely useful data structure: the built-in lists in Python and the `ArrayList` class in Java are dynamic arrays.
-They are also building blocks of more complex data structures, such as binary heaps ([Chapter @sec:heaps]). 
-In [Chapter @sec:analysis-3] we look more closely at amortised analysis, and explain that dynamic arrays are in fact efficient.
+They are also building blocks of more complex data structures, such as binary heaps ([Chapter @sec:heaps]).
 
 :::::: latex
 \wrapQRlink[4mm]{20mm}{-4mm}{\thesectionURL}{Chapter \thechapter{} online}

@@ -18,7 +18,7 @@ Some algorithms instead require us to process objects in strict chronological or
 either in the order they arrived or in the reverse order.
 In these situations, a simple list structure is appropriate.
 
-Previously in the book we have discussed *algorithms* (mainly for searching and sorting),
+In previous chapters we have focused on *algorithms* (mainly for searching and sorting),
 but now we will introduce *data structures*.
 This chapter describes two different representations of list-like data structures,
 the [linked list]{.term} and the [dynamic array]{.term}.
@@ -34,8 +34,8 @@ And just as for the sorting problem, we might want to choose a specific data str
 Stacks and queues are both examples of *sequences*, or *lists*.
 When we discuss list data structures, we use some common terminology.
 The number of elements in a list is called its *length* or *size*,
-the beginning of the list is called the *head*, *top*, or *front*,
-and the end of the list is called the *tail*, *bottom*, *back*, or *rear*.
+the beginning of the list is called the *head*, or *front*,
+and the end of the list is called the *tail*, *back*, or *rear*.
 
 Another thing you will see in this chapter is the first example of *amortised complexity analysis*.
 A dynamic array has at first sight a really bad worst-case complexity,

@@ -2,7 +2,7 @@
 
 ## Other kinds of sequences* {#sequences:other-sequences}
 
-Stacks and queues are very simple abstract datatypes, and also very commonly used.
+Stacks and queues are very simple abstract data types, and also very commonly used.
 Many many algorithms make use of some kind of "agenda",
 where they can remember things that have to be taken care of and then process them in the right order,
 and most of them do not require anything more complicated than a stack or a queue.
@@ -10,7 +10,7 @@ and most of them do not require anything more complicated than a stack or a queu
 But there are algorithms and programs that need sequences with more capabilities.
 It could be that they order the elements in a more "intelligent" way,
 or that they need to be able to look at more elements than just the "next in line".
-Here we will briefly discuss some common abstract datatypes for more complex sequences.
+Here we will briefly discuss some common abstract data types for more complex sequences.
 
 
 ### Priority queues {#sequences:priority-queues}
@@ -68,17 +68,17 @@ together with the operations `addFirst`, `addLast`, `removeFirst` and `removeLas
 
 <!-- #### Use case(s) for deques -->
 
-#### Double-linked lists {#sequences:double-linked-lists}
+#### Doubly linked lists {#sequences:double-linked-lists}
 
 However, it is not as easy to implement a deque using a linked list.
-The solution is to use a *double-linked list*, where each node points both forward and backward:
+The solution is to use a *doubly linked list*, where each node points both forward and backward:
 
 ![](images/LinkedDeque.png)
 
 
 Previously we have only talked about *single-linked lists*.
 They allow for direct access from a list node only to the next node in the list.
-A *double-linked list* allows convenient access from a node both to the next node and the preceding node on the list.
+A *doubly linked list* allows convenient access from a node both to the next node and the preceding node on the list.
 This is accomplished by storing two pointers, which we call *next* and *prev* (for "previous").
 
 ```{.jsav-figure scripts="DataStructures/DoubleLinkList.js" links="DataStructures/DoubleLinkList.css"}
@@ -130,13 +130,13 @@ in the Java standard API) that can move forward and backward through a list. In 
 is implemented as a doubly linked list.
 
 
-#### Adding to a double-linked list
+#### Adding to a doubly linked list
 
 Adding elements becomes a bit trickier, because we have to make sure that all pointers are updated correctly.
 We have to handle adding to an empty list specially, because then both head and tail will point to the same cell.
 
     addFirst(deque, x):
-        if deque.size == 0:
+        if deque.size = 0:
             deque.head = deque.tail = new DoubleNode(x, null, null)
         else:
             newhead = new DoubleNode(x, null, deque.head)
@@ -145,7 +145,7 @@ We have to handle adding to an empty list specially, because then both head and 
         deque.size += 1
 
     addLast(deque, x):
-        if deque.size == 0:
+        if deque.size = 0:
             deque.head = deque.tail = new DoubleNode(x, null, null)
         else:
             newtail = new DoubleNode(x, deque.tail, null)
@@ -154,7 +154,7 @@ We have to handle adding to an empty list specially, because then both head and 
         deque.size += 1
 
 
-#### Removing from a double-linked list
+#### Removing from a doubly linked list
 
 The same goes for removing elements -- the one-element list is a special case.
 
@@ -262,7 +262,7 @@ implementation, just the list ADT.
     // Return true if key is in list, false otherwise.
     find(list, key):
         for each elem in list:
-            if key == elem:
+            if key = elem:
                 return true  // Found key
         return false         // key not found
 
@@ -325,7 +325,7 @@ Here are some special cases for linked list insertion: Inserting at the beginnin
 Here's the code for addition.
 
     add(list, i, x):  // Add x to list at position i
-        if i == 0:
+        if i = 0:
             list.head = new Node(x, list.head)
         else:
             previous = list.head
@@ -354,7 +354,7 @@ How to delete from a linked list.
 Here's the code for deletion:
 
     remove(list, i):  // Remove the element at position i from list
-        if i == 0:
+        if i = 0:
             removed = list.head
             list.head = removed.next
         else:

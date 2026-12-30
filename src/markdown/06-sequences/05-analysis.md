@@ -7,7 +7,7 @@
 
 In this chapter we introduced two different implementations for stacks and queues, linked lists and dynamic arrays.
 How can we compare them?
-Is any of them better than the other?
+Is one of them better than the other?
 
 #### Time complexity
 
@@ -17,7 +17,7 @@ or an internal array of fixed size (as in @sec:sequences:array-sequences):
 all operations consist of constant time operations, and there is no looping or recursion involved.
 Therefore all of them must have constant complexity, $O(1)$.
 
-When we use a *dynamic* internal array the argumentation becomes a little more complicated.
+When we use a *dynamic* internal array the argument becomes a little more complicated.
 But as we showed in @sec:sequences:dynamic-array-doubling, if we use the *array-doubling* technique
 then the stack and queue operations have *amortised* constant complexity.
 We will discuss more about amortisation later in @sec:analysis-3:amortisation,
@@ -26,7 +26,7 @@ are only guaranteed to be constant time *on average* if we run many operations.
 Now and then (very rarely) the internal array will be resized, and then the operation might take longer time than usual.
 
 The main advantage of arrays compared to linked lists is that
-they can make use of the internal memory cache that modern computers have,
+they can make use of the cache memory that modern processors have,
 because all values are stored in a contiguous memory block.
 But which implementation is the most efficient depends on many factors,
 such as the programming language, the operating system, the processor, etc.
@@ -43,7 +43,7 @@ This additional space is called [overhead]{.term}.
 
 -   A *linked list* does not have to allocate a lot of empty space,
     but on the other hand, every list node needs to allocate memory for the pointer to the next node.
-    All of these pointers combined is the overhead required by the linked list.
+    All of these pointers combined are the overhead required by the linked list.
 
 <!-- The amount of space required by a linked list is directly proportional
 to the number of elements $n$. Assuming that each list node takes up $k$

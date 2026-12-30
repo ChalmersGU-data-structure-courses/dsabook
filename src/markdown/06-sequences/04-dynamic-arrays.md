@@ -9,10 +9,10 @@ The main problem with arrays is that they have limited capacity.
 Recall that arrays have *fixed size*, so we cannot change the size once we have initialised it.
 So, how can we make an array *dynamic* instead, so that its size can change when it becomes full?
 
-If you are used to programming in Python or Javascript, you might think that their lists
-(or "arrays" as they are called in Javascript) are basic and simple objects, but they are not.
+If you are used to programming in Python or JavaScript, you might think that their lists
+(or "arrays" as they are called in JavaScript) are basic and simple objects, but they are not.
 In fact they are implemented as dynamic arrays, just in the same way as we will discuss in this section.
-Other programming languages such as Java, C, etc., have fixed-size arrays, which is a much more primitive data type.
+Other programming languages such as Java, C, etc., have fixed-size arrays, a more primitive data type.
 A fixed-size array always uses the same amount of memory, and therefore
 the programming language can allocate space for it already when the array is created.
 An array is always "tight" -- neighbouring elements will be neighbours in computer memory too.
@@ -57,11 +57,11 @@ This is of course linear in the number of elements, $O(n)$.
 
 This means that we do not want to resize the array too often, so the question is how often do we want to resize?
 Or in other words, how large should the new internal array be -- what should be its capacity?
-How about increasing the capacity with 20 elements, every time the array becomes full:
+How about increasing the capacity by 20 elements, every time the array becomes full:
 
     function push(stack, value):
-        if stack.size == stack.arr.size:    // If the internal array is full,
-            resize(stack, stack.size + 20)  // increase the capacity with 20
+        if stack.size = stack.arr.size:    // If the internal array is full,
+            resize(stack, stack.size + 20)  // increase the capacity by 20
         stack.arr[stack.size] = value
         stack.size += 1
 
@@ -83,7 +83,7 @@ Every 20th time the internal array becomes full and we need to resize it, so we 
 In total, we execute the copying statement the following number of times:
 
 $$
-20 + 40 + \cdots + (n{-}40) + (n{-}20) = 20 \sum_{i=1}^{n/20} i
+20 + 40 + \cdots + (n{-}40) + (n{-}20) = 20 \sum_{i=1}^{n/20-1} i
 = \tfrac{1}{40}n(n{-}20) \in O(n^2)
 $$
 
@@ -95,7 +95,7 @@ Using the formula above, the number of times an array element gets copied is aro
 -- it copies on average 25,000 elements for every push to the stack.
 This is of course not acceptable.
 
-What if we increase the capacity with 200 elements instead?
+What if we increase the capacity by 200 elements instead?
 This will unfortunately not help much -- the reasoning above still holds,
 and the complexity of pushing $n$ values to the stack will still be quadratic, $O(n^2)$.
 
@@ -111,7 +111,7 @@ This turns out to work well!
 <!-- NICSMA: END -->
 
     function push(stack, value):
-        if stack.size == stack.arr.size:   // If the internal array is full,
+        if stack.size = stack.arr.size:   // If the internal array is full,
             resize(stack, stack.size * 2)  // double its capacity
         ...
 
@@ -135,7 +135,7 @@ Here is how many elements get copied:
 
 $$ 20 + 40 + 80 + \cdots + 327{,}680 + 655{,}360 = 1{,}310{,}700 $$
 
-Compare this with the previous version where we increased the capacity with 20 elements every time:
+Compare this with the previous version where we increased the capacity by 20 elements every time:
 then we needed to copy $25$ *billion* elements, but now we only need to copy $1.3$ million.
 
 <!-- NICSMA: START -->
@@ -158,7 +158,7 @@ $$
 
 In fact, we have just proved the following result,
 which holds regardless of what the initial capacity is:
-When using the array-doubling strategy,
+when using the array-doubling strategy,
 **adding $n$ elements causes fewer than $2n$ elements to be copied**.
 In other words, adding a single element causes on average 2 elements to be copied.
 We say that the *amortised* time complexity of adding one element is constant.
@@ -177,7 +177,7 @@ Dynamic arrays -- addition.
 What happens if we instead grow the array by 50%?
 In fact, it still works out fine -- the program takes linear time to run.
 To see this, you can use the same argument as above, but instead of using the formula
-$2^0+2^1+...+2^k = 2^{k+1}$,
+$2^0+2^1+\cdots+2^k = 2^{k+1}-1$,
 you have to use the formula for a general
 [geometric progression]{.term}.
 What you get is an overhead of three elements copied per element added.
@@ -208,8 +208,7 @@ This means that they have to grow more often but on the other hand they do not u
 ### Resizing an array-based queue
 
 When we resize the internal array of our array-based queue implementation, we cannot keep the positions of the elements.
-If the queue is wrapped around (that is, if `back` < `front`)
-then we might end up in a large gap in the middle of the queue.
+If the queue is wrapped around (that is, if `back` < `front`), we might end up with a large gap in the middle of the queue.
 For example, if we enqueue the four words "*but*", "*not*", "*if*", and "*they*" to the leftmost queue in @fig:array-queue-full,
 we get the queue to the right in the same figure.
 The word "*every*" has waited the longest and "*they*" is the most recent word.
@@ -235,7 +234,7 @@ the first queue element to position $0$ of the new array, the second to position
         oldArr = queue.arr
         queue.arr = new Array(capacity)
         for i in 0 .. queue.size-1:
-            queue.arr[i] = oldArr[queue.front + i (mod queue.size)]
+            queue.arr[i] = oldArr[(queue.front + i) mod oldArr.size]
         queue.front = 0
         queue.back = queue.size - 1
 
@@ -277,8 +276,8 @@ which is not what we want.
 How can we alleviate this?
 The solution is to wait even longer until we shrink the internal array!
 For example, we can shrink the array (that is, halve it), when it is only 1/3 full.
-Note that the exact factors 1/3 and 1/2 are not important.
-The only thing that matters is that the minimum load factor (1/3) is *smaller* than the shrinking factor (1/2).
+The exact factors 1/3 and 1/2 are not important, the most important property
+is that the minimum load factor (1/3) is *smaller* than the shrinking factor (1/2).
 <!-- NICSMA: END -->
 
 <!-- $\sfrac{1}{3}$ looks nice, but doesn't work in html! -->

@@ -9,7 +9,7 @@ A linked list is a kind of "distributed" data structure,
 in the sense that the main list object does not have full information about everything.
 The only thing that the list knows about is the *first* element,
 and each element only knows its *next* element.
-This means that there is no easy way of know the total number of elements in the list --
+This means that there is no easy way of knowing the total number of elements in the list --
 if we need that information we have to keep track of the size in a variable.
 
 ![
@@ -18,7 +18,7 @@ if we need that information we have to keep track of the size in a variable.
 ](images/6.2-linked-list-example.svg){#fig:linked-list-intro}
 
 @Fig:linked-list-intro shows two different representations of
-a linked list with four values, where each value is encaspulated in a *list node*.
+a linked list with four values, where each value is encapsulated in a *list node*.
 Each node contains a link to the next node in the list.
 Notice that the rightmost node does not have any outgoing link.
 List nodes are distinct objects, as opposed to cells in an array.
@@ -32,7 +32,7 @@ and a pointer to the *next* node in the list:
 How can we know when the list ends?
 Most languages have a designated "null" value which represents nothing at all
 -- in Java it is called `null`, and in Python it is `None`.
-So we will use this "null" value do denote the end of the list.
+So we will use this "null" value to denote the end of the list.
 
 A list built from these very simple nodes is called a [singly linked list]{.term},
 because each list node has a single pointer to the next node on the list.
@@ -52,8 +52,9 @@ so the only information we need is a pointer to the *top* of the stack.
         size = 0     // Size of the stack
 
 Note that we also add a variable `size` storing the number of elements.
-This is in theory unnecessary, but without it the only way of knowing the size
-would be to iterate through the whole stack which takes time.
+The size variable is not strictly necessary, but without it determining the size
+would require iterating through the whole stack. A small downside is that
+we need to keep the variable consistent with the actual size of the stack.
 @Fig:linked-stack-and-pop shows a visual representation of a linked stack.
 How can we implement the stack operations?
 <!-- To `push` something we create a new node and put it at the top,
@@ -61,7 +62,7 @@ and to `pop` we delete the current topmost node. -->
 
 ![
     Visual representation of a linked stack, with "*every*" on the top.
-    When we *pop* the stack, the grey links and boxes are deleted, and dashed link is added.
+    When we *pop* the stack, the grey links and boxes are deleted, and the dashed link is added.
 ](images/6.2-linked-stack-and-pop.svg){#fig:linked-stack-and-pop}
 
 
@@ -136,11 +137,12 @@ But now we do not want to add elements to the front, but instead at the very end
 The only way to do that in a simple linked list is to traverse all nodes until we find the end,
 and this is of course very slow if we have very many elements.
 
-The solution is to add an extra pointer to the "controller" datatype, which points to the end of the list.
+The solution is to add an extra pointer to the `LinkedQueue` datatype,
+which points to the end of the list.
 To distinguish queues from stacks we also rename the variables:
 so the first element in the list is called the *front* (instead of "top"),
 and the last element is called the *back* (instead of "bottom" or "end").
-@Fig:linked-queue-and-enqueue shows how a queue can look like.
+@Fig:linked-queue-and-enqueue shows how a queue can look.
 
     datatype LinkedQueue:
         front = null   // Pointer to the front node
@@ -159,7 +161,7 @@ and the last element is called the *back* (instead of "bottom" or "end").
 Removing the `front` element from a linked queue works the same as popping from a stack,
 but we have to remember to update the `back` pointer when necessary.
 That is, if the queue becomes empty after we remove the `front` node,
-we have to remember to also delete the back pointer,
+we have to remember to also set the back pointer to `null`,
 otherwise it will point to a non-existing element.
 
     function dequeue(queue):
@@ -212,7 +214,7 @@ Here we show how to enqueue an element to a linked queue.
 :::
 
 ::: dsvis
-Here is a proficiency exercise about enqueuing to linked queues.
+Here is a proficiency exercise about enqueueing to linked queues.
 
 ```{.jsav-embedded src="ChalmersGU/LinkedQueue-Enqueue-PRO.html" type="ka" name="Linked Queue Enqueue Exercise"}
 ```

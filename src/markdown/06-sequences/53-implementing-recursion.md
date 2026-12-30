@@ -106,7 +106,7 @@ Here is a recursive implementation for Towers of Hanoi.
     // Compute the moves to solve a Tower of Hanoi puzzle.
     // Function 'move' does (or prints) the actual move of a disk from one pole to another.
     towersRecursive(n, start, goal, temp):
-        if n == 0:                               // Base case
+        if n = 0:                               // Base case
             return
         towersRecursive(n-1, start, temp, goal)  // Recursive call: n-1 rings
         move(start, goal)                        // Move bottom disk to goal
