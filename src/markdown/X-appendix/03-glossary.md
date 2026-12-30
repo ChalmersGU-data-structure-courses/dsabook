@@ -2154,7 +2154,7 @@ maintaining a [buffer pool]{.term}.
 
 ### full binary tree theorem
 
-This theorem states that the number of leaves in a non-empty full
+This theorem states that the number of leaves in a nonempty full
 binary tree is one more than the number of internal nodes.
 Equivalently, then number of null pointers in a standard
 [pointer-based implementation for binary tree nodes]{.term}
@@ -2166,7 +2166,7 @@ tree.
 A [binary tree]{.term} is full if every
 [node]{.term} is either a
 [leaf node]{.term} or else it is an
-[internal node]{.term} with two non-empty
+[internal node]{.term} with two nonempty
 [children](#child){.term}.
 
 ### function
@@ -2647,7 +2647,7 @@ bytes, wasting free storage. This is often done to simplify
 
 ### internal node
 
-In a tree, any node that has at least one non-empty
+In a tree, any node that has at least one nonempty
 [child]{.term} is an internal node.
 
 ### internal sort

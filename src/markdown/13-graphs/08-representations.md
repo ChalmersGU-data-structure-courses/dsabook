@@ -33,7 +33,7 @@ There are some things we can note about the adjacency matrix representation:
 - For an *undirected* graph, the matrix would be mirrored across the diagonal.
 - For a sparse matrix, you end up with lots of empty cells.
 - Finding the outgoing edges of a vertex is going to be $O(V)$ even for very sparse graphs
-  (you need to iterate through a column of the matrix and find all non-empty cells).
+  (you need to iterate through a column of the matrix and find all nonempty cells).
 - If the graph is not weighted, we can store a boolean value instead of a weight.
 
 Adjacency matrices are very handy for weighted graphs that are *dense*,

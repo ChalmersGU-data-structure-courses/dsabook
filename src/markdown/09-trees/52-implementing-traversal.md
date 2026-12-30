@@ -83,7 +83,7 @@ Recall the basic preorder traversal function.
 
 Here is an alternate design for the preorder traversal, in which the
 left and right pointers of the current node are checked so that the
-recursive call is made only on non-empty children.
+recursive call is made only on nonempty children.
 
     // This is a bad idea:
     preorder2(node):

@@ -50,7 +50,7 @@ sequential tree implementation lists every node value as it would be
 enumerated by a preorder traversal. Unfortunately, the node values alone
 do not provide enough information to recover the shape of the tree. In
 particular, as we read the series of node values, we do not know when a
-leaf node has been reached. However, we can treat all non-empty nodes as
+leaf node has been reached. However, we can treat all nonempty nodes as
 internal nodes with two (possibly empty) children. Only NULL values will
 be interpreted as leaf nodes, and these can be listed explicitly. Such
 an augmented node list provides enough information to recover the tree

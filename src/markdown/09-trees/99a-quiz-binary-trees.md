@@ -7,7 +7,7 @@
 Which statement is false?
 
 - [x] Every binary tree has at least one node
-- [ ] Every non-empty binary tree has exactly one root node
+- [ ] Every nonempty binary tree has exactly one root node
 - [ ] Every node in a binary tree has exactly two children
 - [ ] Every non-root node in a binary tree has exactly one parent
 

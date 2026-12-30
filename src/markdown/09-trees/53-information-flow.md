@@ -51,7 +51,7 @@ a tree, or to sum the values of all the nodes.
 
 Consider the problem of counting (and returning) the number of nodes in
 a binary tree. The key insight is that the total count for any
-(non-empty) subtree is one for the root plus the counts for the left and
+(nonempty) subtree is one for the root plus the counts for the left and
 right subtrees. Where do left and right subtree counts come from? Calls
 to function `count` on the subtrees will compute this for us. Thus, we
 can implement `count` as follows.
