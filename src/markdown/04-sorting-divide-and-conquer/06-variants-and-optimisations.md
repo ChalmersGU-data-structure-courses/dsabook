@@ -76,12 +76,6 @@ But we do not discuss different strategies for doing that, since it is out of sc
         return q.dequeue()
 -->
 
-:::: online
-There are many different strategies to do this,
-and the following paper gives a good introduction if you are interested:
-
-> https://www.wild-inter.net/publications/munro-wild-2018
-::::
 
 
 ### Mergesort with a single temporary array {#sorting-2:mergesort-temp-array}
