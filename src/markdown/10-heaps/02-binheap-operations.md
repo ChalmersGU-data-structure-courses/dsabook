@@ -41,7 +41,7 @@ We must therefore restore the heap property after adding the new element.
 The new element might have higher priority than its parent.
 If this happens, we swap the new element with its parent.
 We then repeat the same check from the new position, because the element may still have too high priority to remain there,
-until the element either reaches the root or has a parent with higher priority.
+until the element either reaches the root or has a parent with at least as high priority.
 The process is specified in [](#alg:binheap-insert).
 
 ::: {.algorithm #alg:binheap-insert}
@@ -55,16 +55,18 @@ To insert the value $v$ into a heap:
 
 This can be translated to pseudocode quite straightforwardly:
 
-    add(heap, elem):
-        heap.addLast(elem)                 // Add the element to end of the heap.
-        pos = heap.size - 1                // This is the position of the new element.
-        while pos > 0 and heap[pos] < heap[parent(pos)]:
-            swap(heap, pos, parent(pos))   // Swap the element with its parent.
-            pos = parent(pos)              // Move up one level in the tree.
+```pseudo
+add(heap, elem):
+    heap.addLast(elem)                 // Add the element to end of the heap.
+    pos = heap.size - 1                // This is the position of the new element.
+    while pos > 0 and heap[pos] < heap[parent(pos)]:
+        swap(heap, pos, parent(pos))   // Swap the element with its parent.
+        pos = parent(pos)              // Move up one level in the tree.
+```
 :::
 
 Notice that we do not need to compare the new element with its parent's other child, if there is one.
-Before the insertion, the heap already satisfied the heap invariant, so the parent had higher priority than both of its children.
+Before the insertion, the heap already satisfied the heap invariant, so the parent had at least as high priority as both of its children.
 Therefore, if the new element has higher priority than the parent, it must also have higher priority than the other child.
 On the other hand, if the new element does not have higher priority than its parent, then it is already in the correct position.
 So, to restore the heap invariant after insertion, it is enough to compare the new element only with its parent as it moves upward through the heap.
@@ -113,7 +115,7 @@ It is essential to choose the child with the highest priority --
 otherwise, the heap property could still be violated after the swap.
 Once the swap is performed, the element moves down the tree.
 We repeat the process from the new position, until the element is in its correct place --
-that is, until it has higher priority than both of its children, or it reaches a leaf.
+that is, until it has at least as high priority as both of its children, or it reaches a leaf.
 At that point, the heap property is restored.
 This process is often called "bubble-down", "trickle-down", "sink-down" or "sift-down",
 and is specified in [](#alg:binheap-remove).
@@ -215,7 +217,7 @@ In some applications, the priority of an element may change over time, or we may
 To do this efficiently, we must first know where in the heap the element is.
 
 The heap property does not help us find an arbitrary element.
-It only guarantees that each node has higher priority than its children,
+It only guarantees that each node has at least as high priority as its children,
 but it does not tell us which subtree an element is in.
 So when we search for an element, we cannot tell which subtree to explore next,
 and in the worst case we have to go through the whole tree, which takes $O(n)$ time.
