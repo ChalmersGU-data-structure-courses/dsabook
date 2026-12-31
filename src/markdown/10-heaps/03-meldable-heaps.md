@@ -124,12 +124,12 @@ Skew heap
 :   This heap doesn't use any extra information, such as height or rank or anything.
     Instead it simply *swaps* the left and right child while recursing down the heap.
     The cost of this simplicity is that the complexity analysis becomes very difficult,
-    but in the end one can show that is has logarithmic *amortised* complexity.
+    but in the end one can show that it has logarithmic *amortised* complexity.
 
 Randomised meldable heap
 :   Similar to a skew heap, this doesn't use any extra information.
     Instead it uses randomisation to decide which child to meld,
-    and is has *expected* logarithmic complexity.
+    and it has *expected* logarithmic complexity.
 
 There are also heap data structures that do not restrict themselves to being binary trees,
 but can be trees with many children, or a forest of binary trees.
@@ -151,4 +151,4 @@ so the constant factors are much smaller than for the meldable heaps.
 But for some specialised algorithms, and with very large problem sizes, meldable heaps can be more efficient.
 This is similar to the example with Karatsuba multiplication discussed in @sec:analysis-3:karatsuba.
 Although Karatsuba's algorithm is asymptotically faster than the naive multiplication algorithm,
-it is only worthwile to use it when the numbers are very large -- several hundred digits long.
+it is only worthwhile to use it when the numbers are very large -- several hundred digits long.

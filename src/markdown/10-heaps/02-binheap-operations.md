@@ -12,7 +12,7 @@ possibly using assertions, within the various operations.
 This can make it easier to detect errors and ensure that the data structure remains valid after each modification.
 As a simple example, we define a function that verifies that a given binary heap satisfies the *heap property*:
 
-    checkHeapPropery(heap):
+    checkHeapProperty(heap):
         for pos in 1 .. heap.size-1:
             if heap[pos] < heap[parent(pos)]:
                 return false

@@ -58,7 +58,7 @@ An example complete binary tree together with its array representation is shown 
 
 As a result of the representation,
 the indices of the parent and children of a node can be computed easily using simple arithmetic.
-The following formulas compute the array index of the relatives of a nore at index $i$,
+The following formulas compute the array index of the relatives of a node at index $i$,
 in a complete binary tree with $n$ nodes:
 
 \begin{align*}
@@ -93,7 +93,7 @@ Here is a practice exercise for calculating the array indices of nodes.
 ```
 :::
 
-### Implementing binary heaps using dynamic arrays {#heaps:implement-using-dynmic-arrays}
+### Implementing binary heaps using dynamic arrays {#heaps:implement-using-dynamic-arrays}
 
 Arrays are a compact and efficient representation of complete binary trees.
 But arrays cannot change size, and if we want to implement a priority queue
