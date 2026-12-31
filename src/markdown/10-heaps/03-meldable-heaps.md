@@ -11,28 +11,36 @@ They are also very efficient, where both adding and removing elements are logari
 However, there are other possible operations that we might want to do on priority queues.
 One quite common is to be able to *merge* two priority queues into one,
 or as it is often called, to *meld* two heaps.
-Binary heaps cannot do this in a good way, the
-best possible algorithm is to simply concatenate the two arrays and then *heapify* the result (see @sec:heaps:heapify).
+Binary heaps cannot do this in a good way:
+the best possible algorithm is to simply concatenate the two arrays and then *heapify* the result (see @sec:heaps:heapify).
 This means that the best algorithm for melding two binary heaps is linear in their size.
 
-If we loosen the requirement that the heap is a *complete* tree, it is possible to implement melding faster than that.
-The downside is that we have to store the heap as a tree, in the same way as we did in @sec:trees:implementing-binary-trees.
-This is a lot less compact than using an array, for example we have to store the children pointers explicitly in every node.
-Our meldable heaps will consist of tree nodes that store their value and their height in the tree,
-and just as for normal binary trees, the empty heap is represented by *null*:
+If we drop the requirement that the heap is a *complete* tree, we can meld two heaps in logarithmic time instead of linear time.
+The price is that we can no longer store the heap in an array, because the array representation only works for complete trees.
+Instead we have to store it as a linked tree, in the same way as we did in @sec:trees:implementing-binary-trees.
+This is a lot less compact than an array: for example, every node has to store pointers to its children.
 
-    class HeapNode:
-        value        // The value of this node
-        height       // 1 + the maximum height of the left and right children
-        left, right  // Left and right children HeapNodes
+Our meldable heaps will consist of tree nodes that store their value and their *rank*,
+and just as for normal binary trees, the empty heap is represented by *null*.
+The rank of a node is the length of the shortest path from the node down to an empty subtree.
+The empty heap has rank 0, a single node has rank 1,
+and in general the rank of a node is 1 + the minimum of the ranks of its children.
+
+```pseudo
+datatype HeapNode of T:
+   value: T          // The value of this node
+   rank:  Int        // 1 + the minimum rank of the left and right children
+   left:  HeapNode   // Left child
+   right: HeapNode   // Right child
+```
 
 Now, let us assume that we already have an operation *meld* that takes two heaps and melds them into a new heap.
 Using this we can define the basic heap operations very easily:
 
 - *add*(*value*): Create a new heap for *value*, and meld it with the current heap.
-- *getMin*(): Look up the root value.
-- *removeMin*(): If we remove the root we have two children.
-  But the children are heaps themselves, so we can simply meld them into a new heap.
+- *getMin*(): Return the value of the root, just as in a binary heap.
+- *removeMin*(): Remove the root and return its value.
+  The two children are heaps themselves, so the new heap is simply the result of melding them.
 
 So, how can we define *meld*?
 This is easiest formulated as a recursive procedure, and the basic idea is like this:
@@ -43,36 +51,41 @@ This is easiest formulated as a recursive procedure, and the basic idea is like 
 
 The procedure will always result in a heap,
 because in each step we let the highest-priority node be the parent in the resulting heap.
-But the question is, which of $h_1$'s children should we use in our resursive call?
-We want our procedure to stop as soon as possible, and it will continue until it reaches a leaf.
-So the best is to always meld with the child with the *least* height,
-because a low height means that the recursion will stop earlier.
+But the question is, which of $h_1$'s children should we use in our recursive call?
+We want our procedure to stop as soon as possible, and it stops when it reaches an empty subtree.
+So the best is to always meld with the child with the *lowest rank*,
+because that child is the one that is closest to an empty subtree.
+After the recursive call, the rank of $h_1$ may have changed, so we have to update it.
 The procedure is described in [](#alg:meld-heaps).
 
 ::: {.algorithm #alg:meld-heaps}
-#### Melding two heaps by lowest height
+#### Melding two heaps by lowest rank
 If either of the heaps is empty (*null*), return the other heap.
 Otherwise:
 
 -   Let $h_1$ be the heap with the highest priority, and $h_2$ be the other.
     This means that $h_1.\text{value}<h_2.\text{value}$.
--   If $h_1.\text{left}$ has lower height than $h_1.\text{right}$,
+-   If $h_1.\text{left}$ has lower rank than $h_1.\text{right}$,
     let $h_1.\text{left} = \mathit{meld}(h_1.\text{left}, h_2)$.
 -   Otherwise,
     let $h_1.\text{right} = \mathit{meld}(h_1.\text{right}, h_2)$.
+-   Set $h_1.\text{rank}$ to 1 + the minimum of the ranks of $h_1.\text{left}$ and $h_1.\text{right}$.
 -   Return $h_1$.
 :::
 
 What is the time complexity of melding?
 Everything in this function except for the recursive call is constant time.
 Therefore the runtime is linear in the depth of the recursion.
-In each recursive call, we descend one step along a *shortest* branch in one of the two heaps.
-So the recursion depth is bounded by the sum of the shortest branch lengths of both heaps.
+In each recursive call, we replace $h_1$ by the child of $h_1$ with the lowest rank,
+and that child has rank exactly one less than $h_1$.
+So the sum of the ranks of the two heaps decreases by one in every call,
+which means that the recursion depth is at most the sum of the ranks of the two heaps.
 
-But how long is the shortest branch in a tree?
-In a complete binary tree, the shortest branch is always logarithmic in the size.
-But if the tree is unbalanced, this means that there is some path to a leaf that is shorter than in a complete tree.
-Therefore, the shortest branch in a tree is always at most *logarithmic* in the size, $O(\log(n))$.
+But how large can the rank of a heap be?
+If a node has rank $r$, then every path from it to an empty subtree has length at least $r$,
+so the first $r$ levels of the tree must be completely filled.
+This means that the tree contains at least $2^r-1$ nodes.
+Therefore, a heap of size $n$ has rank at most $\log_2(n+1)$, which is $O(\log(n))$.
 
 In conclusion, the complexity of *meld* is logarithmic in the size of the resulting heap, $O(\log(n))$.
 This is much better than the linear complexity of binary heaps!
@@ -88,22 +101,24 @@ we want our heaps to be as unbalanced as possible -- the more unbalanced, the fa
 
 <!--
 in: [48, 31, 52, 16, 65, 74, 29]
-mh: (( 65:1 ( 74:0 )) 16:3 ( 29:2 (( 52:0 ) 31:1 ( 48:0 ))))
+mh: (( 29:1 ( 65:1 ( 74:1 ))) 16:2 (( 52:1 ) 31:2 ( 48:1 )))
 bh: [16, 31, 29, 48, 65, 74, 52]
 -->
 
 
 #### Other meldable heaps
 
-The version of meldable heap that we show here is not very common,
-but there are several variants in common use.
+The version of meldable heap that we show here is a slight simplification of the leftist heap,
+and there are several other variants in common use.
 The following ones all share the same basic idea as above --
 to meld with one of the children of the highest-priority heap.
 The difference is how they decide which of the children to meld with.
 
 Leftist heap
-:   This heap is very similar to ours, but it uses another measure than the height (called the *s-value* or *rank*),
-    which is more difficult to explain.
+:   This is almost exactly the heap we have described here.
+    The only difference is that a leftist heap swaps the children whenever needed,
+    so that the child with the lowest rank is always the right one.
+    Then *meld* always recurses into the right child, without having to compare the ranks.
 
 Skew heap
 :   This heap doesn't use any extra information, such as height or rank or anything.
