@@ -100,7 +100,7 @@ Therefore, inserting a value into a binary heap takes $O(\log(n))$ time in the w
 
 ### Removing from a heap {#heaps:binheap-remove}
 
-There is only one an element you can remove from a binary heap -- the one with the highest priority.
+There is only one element you can remove from a binary heap -- the one with the highest priority.
 This is always stored at the root of the heap, at index $0$ in the array.
 Therefore we want to remove the root.
 However, we cannot simply leave the root empty, since this would violate the requirement that the heap remains a complete binary tree.
@@ -212,24 +212,38 @@ But 15 would not have any right child, and we no longer have a complete tree.
 ### Changing the priority of elements {#heaps:change-priority}
 
 In some applications, the priority of an element may change over time, or we may need to remove an element other than the root.
-To support such operations efficiently, we must know the position of the element in the heap.
+To do this efficiently, we must first know where in the heap the element is.
 
-However, the heap invariant is not helpful for locating an arbitrary element.
-It only guarantees that each node has higher priority than its children --
-but does not tell us how elements are distributed across different subtrees.
-As a result, when searching for a specific element, we cannot determine which subtree to explore next.
-In the worst case, we must traverse the entire tree, which takes $O(n)$ time.
-To avoid this costly search, we have to maintain an additional data structure that keeps track of each element's position in the heap.
-For example, we can use a map (see @sec:ADTs:maps), that associates each element with its index in the array.
-We will discuss efficient implementations of maps later, in [Chapters @sec:search-trees] and [-@sec:hash-tables].
+The heap property does not help us find an arbitrary element.
+It only guarantees that each node has higher priority than its children,
+but it does not tell us which subtree an element is in.
+So when we search for an element, we cannot tell which subtree to explore next,
+and in the worst case we have to go through the whole tree, which takes $O(n)$ time.
 
-Once the element has been found, updating or removing it is straightforward.
-To update the priority of an element, we restore the heap property by bubbling it up if its priority has increased, or down if its priority has decreased.
-To remove an element, we remove the last element of the array and put it in the place of the element to be removed,
-then we restore the heap property in the same way as when we updated the priority.
-If finding the correct node in the additional lookup table takes logarithmic time,
-then updates and removals of arbitrary elements are also in $O(\log(n))$,
-because the remaining work consists only of restoring the heap property.
+To avoid this, we can keep an additional *map* (see @sec:ADTs:maps) that associates each element with its index in the array.
+For this to work, the heap should store pairs of an element and its priority,
+and the map should use the element alone as key, so that the key does not change when the priority changes.
+Each element can then only occur once in the heap.
+
+The map must always be up to date.
+Every time two elements are swapped -- not only when changing priorities, but also in *add* and *removeMin* --
+we must update the positions of both elements in the map.
+
+Once we know the position of the element, updating or removing it is straightforward:
+
+- To *change the priority* of an element, we change it in place and then restore the heap property.
+  If the element now has higher priority than before, we bubble it up,
+  and if it now has lower priority, we bubble it down.
+- To *remove* an element, we replace it with the last element of the array, just as in *removeMin*.
+  The moved element can have either higher or lower priority than its new neighbours,
+  so we bubble it up or down, whichever is needed.
+
+What is the complexity?
+Restoring the heap property takes at most $O(\log(n))$ swaps, and each swap requires two updates of the map.
+If we implement the map as a hash table (@sec:hash-tables), each map operation takes constant time on average,
+so all heap operations, including changing the priority and removing an arbitrary element, stay $O(\log(n))$.
+If we instead use a search tree (@sec:search-trees), each map operation takes $O(\log(n))$ time,
+so all heap operations become $O(\log^2(n))$.
 
 
 ### Heapification {#heaps:heapify}
