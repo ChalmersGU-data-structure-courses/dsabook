@@ -34,15 +34,15 @@ datatype HeapNode of T:
    right: HeapNode   // Right child
 ```
 
-Now, let us assume that we already have an operation *meld* that takes two heaps and melds them into a new heap.
+Now, let us assume that we already have an operation `meld` that takes two heaps and melds them into a new heap.
 Using this we can define the basic heap operations very easily:
 
-- *add*(*value*): Create a new heap for *value*, and meld it with the current heap.
-- *getMin*(): Return the value of the root, just as in a binary heap.
-- *removeMin*(): Remove the root and return its value.
+- `add(value)`: Create a new heap for `value`, and meld it with the current heap.
+- `getMin()`: Return the value of the root, just as in a binary heap.
+- `removeMin()`: Remove the root and return its value.
   The two children are heaps themselves, so the new heap is simply the result of melding them.
 
-So, how can we define *meld*?
+So, how can we define `meld`?
 This is easiest formulated as a recursive procedure, and the basic idea is like this:
 
 - If either of the heaps are empty, return the other heap.
@@ -87,7 +87,7 @@ so the first $r$ levels of the tree must be completely filled.
 This means that the tree contains at least $2^r-1$ nodes.
 Therefore, a heap of size $n$ has rank at most $\log_2(n+1)$, which is $O(\log(n))$.
 
-In conclusion, the complexity of *meld* is logarithmic in the size of the resulting heap, $O(\log(n))$.
+In conclusion, the complexity of `meld` is logarithmic in the size of the resulting heap, $O(\log(n))$.
 This is much better than the linear complexity of binary heaps!
 One interesting thing with meldable heaps is that they behave in a fundamentally different way from binary heaps.
 The trick here is to *not* strive for a balanced tree, but rather the opposite:
@@ -118,7 +118,7 @@ Leftist heap
 :   This is almost exactly the heap we have described here.
     The only difference is that a leftist heap swaps the children whenever needed,
     so that the child with the lowest rank is always the right one.
-    Then *meld* always recurses into the right child, without having to compare the ranks.
+    Then `meld` always recurses into the right child, without having to compare the ranks.
 
 Skew heap
 :   This heap doesn't use any extra information, such as height or rank or anything.
@@ -133,12 +133,12 @@ Randomised meldable heap
 
 There are also heap data structures that do not restrict themselves to being binary trees,
 but can be trees with many children, or a forest of binary trees.
-All of them implement efficient versions of *meld*, and they all are very interesting to learn more about.
+All of them implement efficient versions of `meld`, and they all are very interesting to learn more about.
 
 For example, *Binomial heaps*, *Fibonacci heaps* and *Pairing heaps* consist of a list of heaps,
 with special invariants that make sure that all heap operations have logarithmic complexity.
-In fact, both Fibonacci heaps and Pairing heaps have *constant* time complexity for *meld* and *add*,
-but *deleteMin* is amortised logarithmic in the worst case.
+In fact, both Fibonacci heaps and Pairing heaps have *constant* time complexity for `meld` and `add`,
+but `removeMin` is amortised logarithmic in the worst case.
 
 
 #### High constant factors

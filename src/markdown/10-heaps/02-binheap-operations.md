@@ -109,7 +109,7 @@ Instead, we remove the *last* element in the array, and replace the root with it
 This preserves completeness but may violate the heap property.
 The new root may now have lower priority than one or both of its children.
 Therefore we compare it with its children and swap it with the one that has higher priority.
-It is essential to choose the smaller child --
+It is essential to choose the child with the highest priority --
 otherwise, the heap property could still be violated after the swap.
 Once the swap is performed, the element moves down the tree.
 We repeat the process from the new position, until the element is in its correct place --
@@ -226,7 +226,7 @@ and the map should use the element alone as key, so that the key does not change
 Each element can then only occur once in the heap.
 
 The map must always be up to date.
-Every time two elements are swapped -- not only when changing priorities, but also in *add* and *removeMin* --
+Every time two elements are swapped -- not only when changing priorities, but also in `add` and `removeMin` --
 we must update the positions of both elements in the map.
 
 Once we know the position of the element, updating or removing it is straightforward:
@@ -234,7 +234,7 @@ Once we know the position of the element, updating or removing it is straightfor
 - To *change the priority* of an element, we change it in place and then restore the heap property.
   If the element now has higher priority than before, we bubble it up,
   and if it now has lower priority, we bubble it down.
-- To *remove* an element, we replace it with the last element of the array, just as in *removeMin*.
+- To *remove* an element, we replace it with the last element of the array, just as in `removeMin`.
   The moved element can have either higher or lower priority than its new neighbours,
   so we bubble it up or down, whichever is needed.
 
