@@ -154,16 +154,20 @@ To turn the algorithm into pseudocode we make use of a function to identify the 
 The implementation of this helper function, `smallestChild`, is left as an exercise --
 it should return `null` if the node has no children at all.
 
-    removeMin(heap):
-        oldRoot = heap[0]             // Remember the current highest-priority element.
-        heap[0] = heap.removeLast()   // Remove the last element from the array,
-        pos = 0                       // and put it into the root position.
-        child = smallestChild(heap, pos)
-        while child is not null and heap[child] < heap[pos]:
-            swap(heap, pos, child)             // Swap the element with its smallest child.
-            pos = child                        // Move down one level in the tree.
-            child = smallestChild(heap, pos)   // Find the next smallest child.
-        return oldRoot                // Return the old root.
+```pseudo
+function removeMin(heap):
+   oldRoot = heap[0]              // Assumes the heap is not empty
+   last = heap.removeLast()
+   if heap.size > 0:
+      heap[0] = last
+      pos = 0
+      child = smallestChild(heap, pos)
+      while child is not null and heap[child] < heap[pos]:
+        swap(heap, pos, child)             // Swap the element with its smallest child
+        pos = child                        // Move down one level in the tree
+        child = smallestChild(heap, pos)   // Find the next smallest child
+   return oldRoot
+```
 
 <!--
 We use a helper function to identify the smallest child of a node.
