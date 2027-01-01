@@ -223,7 +223,7 @@ So when we search for an element, we cannot tell which subtree to explore next,
 and in the worst case we have to go through the whole tree, which takes $O(n)$ time.
 
 To avoid this, we can keep an additional *map* (see @sec:ADTs:maps) that associates each element with its index in the array.
-For this to work, the heap should store pairs of an element and its priority,
+For this to work, the heap should store pairs of an element and its priority (see @sec:heaps:priorities-and-elements),
 and the map should use the element alone as key, so that the key does not change when the priority changes.
 Each element can then only occur once in the heap.
 

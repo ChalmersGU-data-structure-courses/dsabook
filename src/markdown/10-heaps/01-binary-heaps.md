@@ -132,20 +132,23 @@ function getMin(heap):
 
 Note that we must first check that the heap is not empty, otherwise there is no element at index $0$.
 
-#### When the element is not the priority
+### Separating priorities from elements {#heaps:priorities-and-elements}
 
-So far we have assumed that the priority of an element is the same as the element itself.
+So far we have assumed that the priority of an element is the element itself.
 However, this is often not the case.
-For example, in a hospital emergency ward patients are prioritised for how urgent their condition is.
-But in this case the "element" must contain a lot more information than just the priority --
-at least their name and some personal identification number.
-When we remove the highest priority patient from our priority queue, we want to get all their information and not just the priority.
+For example, in a hospital emergency ward, patients are prioritised by how urgent their condition is.
+But then the "element" must contain much more information than just the priority --
+at least the patient's name and some personal identification number.
+When we remove the highest-priority patient from the priority queue, we want to get all their information, not just the priority.
 
-There are several ways to implement this in a binary heap.
-One simple solution is to let the heap consist of *pairs* $(p,e)$, where $p$ is the priority and $e$ is the actual element.
-The normal way to compare pairs is *lexicographically*, by first comparing the left value (the priority),
-and only compare the right value (the element) if the left values are equal.
+This is not specific to binary heaps, but applies to every implementation of priority queues.
+One simple solution is to let the queue contain *pairs* $(p,e)$, where $p$ is the priority and $e$ is the actual element,
+and to compare two pairs by their priorities only.
+We could also compare the pairs *lexicographically*, first by the priority and then by the element if the priorities are equal,
+but then the elements must be comparable too, which is not always the case -- there is no natural order on patients.
 
 A more general solution is to use *key-based comparison*, as discussed in @sec:sorting-1:comparing.
-In that case we have to provide the key function when initialising the priority queue.
-We leave to you to figure out the details how to implement this.
+Then we do not store the priority separately.
+Instead, we provide a function that computes the key (the priority) of an element when we create the priority queue,
+and the heap compares elements by their keys.
+We leave it to you to work out how to implement this.
