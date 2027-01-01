@@ -110,7 +110,9 @@ It is important not to confuse the logical representation of a heap with its phy
 Logically, a heap is a tree structure that satisfies the heap property.
 In practice, however, it is implemented using a dynamic array that represents a complete binary tree.
 
-    datatype BinaryHeap = DynamicArray
+```pseudo
+datatype BinaryHeap = DynamicArray
+```
 
 When describing heap operations, we will usually explain them in terms of tree operations,
 since this makes the behaviour of the algorithms easier to understand conceptually.
@@ -119,11 +121,16 @@ are carried out using array indices and array updates, rather than explicit tree
 
 #### Getting the highest-priority element
 
-Since the array satisfies the heap property,
-the element at index $0$ is the root and will always contain the highest-priority element.
-Therefore it is very efficient to take a little peek into which the next element will be, without modifying the heap.
-Note that we first need to check that the heap is not empty,
-because then we will get an error message when trying to access index $0$.
+The element at index $0$ is the root of the tree,
+and because of the heap property it always has the highest priority.
+So we can look at the next element in constant time, without modifying the heap:
+
+```pseudo
+function getMin(heap):
+   return heap[0]                 // Assumes the heap is not empty
+```
+
+Note that we must first check that the heap is not empty, otherwise there is no element at index $0$.
 
 #### When the element is not the priority
 
