@@ -12,11 +12,13 @@ possibly using assertions, within the various operations.
 This can make it easier to detect errors and ensure that the data structure remains valid after each modification.
 As a simple example, we define a function that verifies that a given binary heap satisfies the *heap property*:
 
-    checkHeapProperty(heap):
-        for pos in 1 .. heap.size-1:
-            if heap[pos] < heap[parent(pos)]:
-                return false
-        return true
+```pseudo
+function checkHeapProperty(heap):
+    for pos in 1 .. heap.size-1:
+        if heap[pos] < heap[parent(pos)]:
+            return false
+    return true
+```
 
 Note that we start the iteration from position $1$.
 This is because position $0$ contains the root of the tree, and the root doesn't have a parent.
@@ -56,12 +58,12 @@ To insert the value $v$ into a heap:
 This can be translated to pseudocode quite straightforwardly:
 
 ```pseudo
-add(heap, elem):
-    heap.addLast(elem)                 // Add the element to end of the heap.
-    pos = heap.size - 1                // This is the position of the new element.
-    while pos > 0 and heap[pos] < heap[parent(pos)]:
-        swap(heap, pos, parent(pos))   // Swap the element with its parent.
-        pos = parent(pos)              // Move up one level in the tree.
+function add(heap, elem):
+   heap.addLast(elem)              // Add the element to end of the heap.
+   pos = heap.size - 1             // This is the position of the new element.
+   while pos > 0 and heap[pos] < heap[parent(pos)]:
+      swap(heap, pos, parent(pos)) // Swap the element with its parent.
+      pos = parent(pos)            // Move up one level in the tree.
 ```
 :::
 
@@ -155,6 +157,7 @@ from the final heap in @fig:HeapAdd10.
 To turn the algorithm into pseudocode we make use of a function to identify the smallest child of a node.
 The implementation of this helper function, `smallestChild`, is left as an exercise --
 it should return `null` if the node has no children at all.
+Note that when the node only has a left child, `smallestChild` should return that child, so make sure not to look at the right child in that case.
 
 ```pseudo
 function removeMin(heap):
@@ -165,9 +168,9 @@ function removeMin(heap):
       pos = 0
       child = smallestChild(heap, pos)
       while child is not null and heap[child] < heap[pos]:
-        swap(heap, pos, child)             // Swap the element with its smallest child
-        pos = child                        // Move down one level in the tree
-        child = smallestChild(heap, pos)   // Find the next smallest child
+         swap(heap, pos, child)            // Swap with the smallest child
+         pos = child                       // Move down one level in the tree
+         child = smallestChild(heap, pos)  // Find the next smallest child
    return oldRoot
 ```
 
